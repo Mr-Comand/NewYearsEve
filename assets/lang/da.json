@@ -1,0 +1,18 @@
+{
+  "days": {
+    "one": "dag",
+    "other": "dage"
+  },
+  "hours": {
+    "one": "time",
+    "other": "timer"
+  },
+  "minutes": {
+    "one": "minut",
+    "other": "minutter"
+  },
+  "seconds": {
+    "one": "sekund",
+    "other": "sekunder"
+  }
+}

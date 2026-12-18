@@ -1,0 +1,18 @@
+{
+  "days": {
+    "one": "giorno",
+    "other": "giorni"
+  },
+  "hours": {
+    "one": "ora",
+    "other": "ore"
+  },
+  "minutes": {
+    "one": "minuto",
+    "other": "minuti"
+  },
+  "seconds": {
+    "one": "secondo",
+    "other": "secondi"
+  }
+}

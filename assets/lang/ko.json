@@ -1,0 +1,14 @@
+{
+  "days": {
+    "other": "일"
+  },
+  "hours": {
+    "other": "시간"
+  },
+  "minutes": {
+    "other": "분"
+  },
+  "seconds": {
+    "other": "초"
+  }
+}

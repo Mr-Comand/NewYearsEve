@@ -1,0 +1,18 @@
+{
+  "days": {
+    "one": "päivä",
+    "other": "päivää"
+  },
+  "hours": {
+    "one": "tunti",
+    "other": "tuntia"
+  },
+  "minutes": {
+    "one": "minuutti",
+    "other": "minuuttia"
+  },
+  "seconds": {
+    "one": "sekunti",
+    "other": "sekuntia"
+  }
+}

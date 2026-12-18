@@ -1,0 +1,14 @@
+{
+  "days": {
+    "other": "天"
+  },
+  "hours": {
+    "other": "小时"
+  },
+  "minutes": {
+    "other": "分钟"
+  },
+  "seconds": {
+    "other": "秒"
+  }
+}

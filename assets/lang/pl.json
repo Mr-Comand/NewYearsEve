@@ -1,0 +1,26 @@
+{
+  "days": {
+    "one": "dzień",
+    "few": "dni",
+    "many": "dni",
+    "other": "dnia"
+  },
+  "hours": {
+    "one": "godzina",
+    "few": "godziny",
+    "many": "godzin",
+    "other": "godziny"
+  },
+  "minutes": {
+    "one": "minuta",
+    "few": "minuty",
+    "many": "minut",
+    "other": "minuty"
+  },
+  "seconds": {
+    "one": "sekunda",
+    "few": "sekundy",
+    "many": "sekund",
+    "other": "sekundy"
+  }
+}
