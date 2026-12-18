@@ -10,5 +10,12 @@
   },
   "seconds": {
     "other": "秒"
-  }
+  },
+  "editModeHint": "編集モード：カウントダウンやテキストをドラッグして移動し、ハンドルをドラッグしてサイズ変更や回転を行い、右クリックでリセットできます。",
+  "editTextPlaceholder": "クリックしてテキストを編集",
+  "editBackground": "背景を編集",
+  "editMode": "編集モード",
+  "share": "共有",
+  "resetPosition": "位置をリセット",
+  "resetRotation": "回転をリセット"
 }

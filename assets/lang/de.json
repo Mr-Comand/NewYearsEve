@@ -14,5 +14,12 @@
   "seconds": {
     "one": "Sekunde",
     "other": "Sekunden"
-  }
+  },
+  "editModeHint": "Bearbeitungsmodus: Ziehe den Countdown oder den Text, um ihn zu verschieben, ziehe die Griffe zum Skalieren und Drehen und klicke mit der rechten Maustaste für Zurücksetzen-Optionen.",
+  "editTextPlaceholder": "Zum Bearbeiten klicken",
+  "editBackground": "Hintergrund bearbeiten",
+  "editMode": "Bearbeitungsmodus",
+  "share": "Teilen",
+  "resetPosition": "Position zurücksetzen",
+  "resetRotation": "Drehung zurücksetzen"
 }

@@ -14,5 +14,12 @@
   "seconds": {
     "one": "secondo",
     "other": "secondi"
-  }
+  },
+  "editModeHint": "Modalità modifica: trascina il conto alla rovescia o il testo per spostarli, trascina le maniglie per ridimensionare e ruotare e fai clic con il tasto destro per ripristinare.",
+  "editTextPlaceholder": "Fai clic per modificare il testo",
+  "editBackground": "Modifica sfondo",
+  "editMode": "Modalità modifica",
+  "share": "Condividi",
+  "resetPosition": "Reimposta posizione",
+  "resetRotation": "Reimposta rotazione"
 }

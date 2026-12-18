@@ -10,5 +10,12 @@
   },
   "seconds": {
     "other": "秒"
-  }
+  },
+  "editModeHint": "编辑模式：拖动倒计时或文本即可移动，拖动控制点可缩放和旋转，右键单击可重置。",
+  "editTextPlaceholder": "点击编辑文本",
+  "editBackground": "编辑背景",
+  "editMode": "编辑模式",
+  "share": "分享",
+  "resetPosition": "重置位置",
+  "resetRotation": "重置旋转"
 }

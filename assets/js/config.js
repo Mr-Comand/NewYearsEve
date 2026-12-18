@@ -238,6 +238,9 @@ function setEditMode(enabled) {
     const thanksText = document.getElementById('thanks-text');
     document.body.classList.toggle('edit-mode', enabled);
     thanksText.contentEditable = enabled ? 'true' : 'false';
+    if (enabled && typeof loadTranslations === 'function') {
+        loadTranslations().then(applyLocalizedStrings);
+    }
     if (!enabled) {
         thanksText.blur();
         setActiveLayer(null);
@@ -246,6 +249,12 @@ function setEditMode(enabled) {
         if (!activeLayerKey) setActiveLayer('countdown');
     }
     updateEditHandles();
+}
+
+function applyLocalizedStrings() {
+    applyTranslations();
+    const placeholder = t('editTextPlaceholder');
+    document.documentElement.style.setProperty('--edit-text-placeholder', `'${placeholder.replace(/'/g, "\\'")}'`);
 }
 
 function toggleEditMode() {
@@ -411,4 +420,7 @@ applyBackgroundState();
 applyLayerConfig(layers.countdown);
 applyLayerConfig(layers.text);
 setupControls();
+if (typeof loadTranslations === 'function') {
+    loadTranslations().then(applyLocalizedStrings);
+}
 loadThanksText();

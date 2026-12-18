@@ -14,5 +14,12 @@
   "seconds": {
     "one": "second",
     "other": "seconds"
-  }
+  },
+  "editModeHint": "Edit Mode: drag the countdown or the text to move it, drag the handles to resize and rotate, and right-click for reset options.",
+  "editTextPlaceholder": "Click to edit text",
+  "editBackground": "Edit Background",
+  "editMode": "Edit Mode",
+  "share": "Share",
+  "resetPosition": "Reset Position",
+  "resetRotation": "Reset Rotation"
 }

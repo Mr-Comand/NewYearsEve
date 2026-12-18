@@ -22,5 +22,12 @@
     "few": "sekundy",
     "many": "sekund",
     "other": "sekundy"
-  }
+  },
+  "editModeHint": "Režim úprav: přetáhněte odpočet nebo text pro jejich přesunutí, přetáhněte úchyty pro změnu velikosti a otočení a klikněte pravým tlačítkem pro možnosti resetování.",
+  "editTextPlaceholder": "Klikněte pro úpravu textu",
+  "editBackground": "Upravit pozadí",
+  "editMode": "Režim úprav",
+  "share": "Sdílet",
+  "resetPosition": "Obnovit pozici",
+  "resetRotation": "Obnovit otočení"
 }

@@ -14,5 +14,12 @@
   "seconds": {
     "one": "sekund",
     "other": "sekunder"
-  }
+  },
+  "editModeHint": "Redigeringstilstand: træk nedtællingen eller teksten for at flytte den, træk i håndtagene for at skalere og dreje, og højreklik for nulstillingsmuligheder.",
+  "editTextPlaceholder": "Klik for at redigere tekst",
+  "editBackground": "Rediger baggrund",
+  "editMode": "Redigeringstilstand",
+  "share": "Del",
+  "resetPosition": "Nulstil position",
+  "resetRotation": "Nulstil rotation"
 }

@@ -23,11 +23,12 @@
     </div>
 
     <div class="icon-bar">
-        <span class="icon" id="background-config-icon" title="Edit Background" onclick="toggleBackground()"></span>
+        <span class="icon" id="background-config-icon" title="Edit Background" data-i18n-title="editBackground"
+            onclick="toggleBackground()"></span>
         <span class="icon" id="config-icon" title="Config" onclick="toggleEditMode()"></span>
         <span class="icon logo" id="github-logo" title="GitHub"
             onclick="window.open('https://github.com/Mr-Comand/NewYearsEve/', '_blank')"></span>
-        <span class="icon" id="share-icon" title="Share"></span>
+        <span class="icon" id="share-icon" title="Share" data-i18n-title="share"></span>
     </div>
 
 
@@ -39,10 +40,13 @@
     </div>
 
     <div id="context-menu">
-        <button type="button" data-action="reset-position">Reset Position</button>
-        <button type="button" data-action="reset-rotation">Reset Rotation</button>
+        <button type="button" data-action="reset-position" data-i18n="resetPosition">Reset Position</button>
+        <button type="button" data-action="reset-rotation" data-i18n="resetRotation">Reset Rotation</button>
     </div>
 
+    <div id="edit-hint" data-i18n="editModeHint"></div>
+
+    <script src="assets/js/lang.js"></script>
     <script src="assets/js/countdown.js"></script>
     <script src="assets/js/firework.js"></script>
     <script src="assets/js/config.js"></script>

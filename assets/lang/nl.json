@@ -14,5 +14,12 @@
   "seconds": {
     "one": "seconde",
     "other": "seconden"
-  }
+  },
+  "editModeHint": "Bewerkingsmodus: sleep de aftelling of de tekst om deze te verplaatsen, sleep de handvatten om te schalen en te draaien en klik met de rechtermuisknop om te resetten.",
+  "editTextPlaceholder": "Klik om tekst te bewerken",
+  "editBackground": "Achtergrond bewerken",
+  "editMode": "Bewerkingsmodus",
+  "share": "Delen",
+  "resetPosition": "Positie resetten",
+  "resetRotation": "Rotatie resetten"
 }

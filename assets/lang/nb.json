@@ -14,5 +14,12 @@
   "seconds": {
     "one": "sekund",
     "other": "sekunder"
-  }
+  },
+  "editModeHint": "Redigermodus: dra nedtellingen eller teksten for å flytte den, dra i håndtakene for å skalere og rotere, og høyreklikk for tilbakestillingsvalg.",
+  "editTextPlaceholder": "Klikk for å redigere tekst",
+  "editBackground": "Rediger bakgrunn",
+  "editMode": "Redigermodus",
+  "share": "Del",
+  "resetPosition": "Tilbakestill posisjon",
+  "resetRotation": "Tilbakestill rotasjon"
 }

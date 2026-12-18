@@ -10,5 +10,12 @@
   },
   "seconds": {
     "other": "saniye"
-  }
+  },
+  "editModeHint": "Düzenleme modu: geri sayımı veya metni taşımak için sürükleyin, boyutlandırmak ve döndürmek için tutamaçları sürükleyin ve sıfırlama seçenekleri için sağ tıklayın.",
+  "editTextPlaceholder": "Metni düzenlemek için tıklayın",
+  "editBackground": "Arka planı düzenle",
+  "editMode": "Düzenleme modu",
+  "share": "Paylaş",
+  "resetPosition": "Konumu sıfırla",
+  "resetRotation": "Dönüşü sıfırla"
 }

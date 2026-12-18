@@ -14,5 +14,12 @@
   "seconds": {
     "one": "sekund",
     "other": "sekunder"
-  }
+  },
+  "editModeHint": "Redigeringsläge: dra nedräkningen eller texten för att flytta den, dra handtagen för att skala och rotera och högerklicka för återställningsalternativ.",
+  "editTextPlaceholder": "Klicka för att redigera text",
+  "editBackground": "Redigera bakgrund",
+  "editMode": "Redigeringsläge",
+  "share": "Dela",
+  "resetPosition": "Återställ position",
+  "resetRotation": "Återställ rotation"
 }

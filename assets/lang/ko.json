@@ -10,5 +10,12 @@
   },
   "seconds": {
     "other": "초"
-  }
+  },
+  "editModeHint": "편집 모드: 카운트다운이나 텍스트를 드래그하여 이동하고, 핸들을 드래그하여 크기 조정 및 회전하며, 오른쪽 클릭으로 재설정합니다.",
+  "editTextPlaceholder": "클릭하여 텍스트 편집",
+  "editBackground": "배경 편집",
+  "editMode": "편집 모드",
+  "share": "공유",
+  "resetPosition": "위치 재설정",
+  "resetRotation": "회전 재설정"
 }

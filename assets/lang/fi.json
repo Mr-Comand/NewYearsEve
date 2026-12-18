@@ -14,5 +14,12 @@
   "seconds": {
     "one": "sekunti",
     "other": "sekuntia"
-  }
+  },
+  "editModeHint": "Muokkaustila: siirrä laskuria tai tekstiä vetämällä, skaalaa ja kierrä kahvoista ja palauta asetukset napsauttamalla hiiren oikealla painikkeella.",
+  "editTextPlaceholder": "Muokkaa tekstiä napsauttamalla",
+  "editBackground": "Muokkaa taustaa",
+  "editMode": "Muokkaustila",
+  "share": "Jaa",
+  "resetPosition": "Palauta sijainti",
+  "resetRotation": "Palauta kierto"
 }

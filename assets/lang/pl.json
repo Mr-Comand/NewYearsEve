@@ -22,5 +22,12 @@
     "few": "sekundy",
     "many": "sekund",
     "other": "sekundy"
-  }
+  },
+  "editModeHint": "Tryb edycji: przeciągnij odliczanie lub tekst, aby je przenieść, przeciągnij uchwyty, aby zmienić rozmiar i obrócić, oraz kliknij prawym przyciskiem, aby zresetować.",
+  "editTextPlaceholder": "Kliknij, aby edytować tekst",
+  "editBackground": "Edytuj tło",
+  "editMode": "Tryb edycji",
+  "share": "Udostępnij",
+  "resetPosition": "Resetuj pozycję",
+  "resetRotation": "Resetuj obrót"
 }
