@@ -1,0 +1,25 @@
+{
+  "days": {
+    "one": "day",
+    "other": "days"
+  },
+  "hours": {
+    "one": "hour",
+    "other": "hours"
+  },
+  "minutes": {
+    "one": "minute",
+    "other": "minutes"
+  },
+  "seconds": {
+    "one": "second",
+    "other": "seconds"
+  },
+  "editModeHint": "Edit Mode: drag the countdown or the text to move it, drag the handles to resize and rotate, and right-click for reset options. Everything you change is saved in the link — use Share to send your page.",
+  "editTextPlaceholder": "Add custom text",
+  "editBackground": "Edit Background",
+  "editMode": "Edit Mode",
+  "share": "Share",
+  "resetPosition": "Reset Position",
+  "resetRotation": "Reset Rotation"
+}

@@ -1,0 +1,33 @@
+{
+  "days": {
+    "one": "den",
+    "few": "dny",
+    "many": "dní",
+    "other": "dne"
+  },
+  "hours": {
+    "one": "hodina",
+    "few": "hodiny",
+    "many": "hodin",
+    "other": "hodiny"
+  },
+  "minutes": {
+    "one": "minuta",
+    "few": "minuty",
+    "many": "minut",
+    "other": "minuty"
+  },
+  "seconds": {
+    "one": "sekunda",
+    "few": "sekundy",
+    "many": "sekund",
+    "other": "sekundy"
+  },
+  "editModeHint": "Režim úprav: přetáhněte odpočet nebo text pro jejich přesunutí, přetáhněte úchyty pro změnu velikosti a otočení a klikněte pravým tlačítkem pro možnosti resetování. Vše, co změníte, se uloží do odkazu – použijte Sdílet k odeslání své stránky.",
+  "editTextPlaceholder": "Přidat vlastní text",
+  "editBackground": "Upravit pozadí",
+  "editMode": "Režim úprav",
+  "share": "Sdílet",
+  "resetPosition": "Obnovit pozici",
+  "resetRotation": "Obnovit otočení"
+}

@@ -1,0 +1,25 @@
+{
+  "days": {
+    "one": "dag",
+    "other": "dager"
+  },
+  "hours": {
+    "one": "time",
+    "other": "timer"
+  },
+  "minutes": {
+    "one": "minutt",
+    "other": "minutter"
+  },
+  "seconds": {
+    "one": "sekund",
+    "other": "sekunder"
+  },
+  "editModeHint": "Redigermodus: dra nedtellingen eller teksten for å flytte den, dra i håndtakene for å skalere og rotere, og høyreklikk for tilbakestillingsvalg. Alt du endrer, lagres i lenken — bruk Del for å sende siden din.",
+  "editTextPlaceholder": "Legg til egen tekst",
+  "editBackground": "Rediger bakgrunn",
+  "editMode": "Redigermodus",
+  "share": "Del",
+  "resetPosition": "Tilbakestill posisjon",
+  "resetRotation": "Tilbakestill rotasjon"
+}

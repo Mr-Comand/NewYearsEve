@@ -1,0 +1,25 @@
+{
+  "days": {
+    "one": "dag",
+    "other": "dagar"
+  },
+  "hours": {
+    "one": "timme",
+    "other": "timmar"
+  },
+  "minutes": {
+    "one": "minut",
+    "other": "minuter"
+  },
+  "seconds": {
+    "one": "sekund",
+    "other": "sekunder"
+  },
+  "editModeHint": "Redigeringsläge: dra nedräkningen eller texten för att flytta den, dra handtagen för att skala och rotera och högerklicka för återställningsalternativ. Allt du ändrar sparas i länken — använd Dela för att skicka din sida.",
+  "editTextPlaceholder": "Lägg till egen text",
+  "editBackground": "Redigera bakgrund",
+  "editMode": "Redigeringsläge",
+  "share": "Dela",
+  "resetPosition": "Återställ position",
+  "resetRotation": "Återställ rotation"
+}

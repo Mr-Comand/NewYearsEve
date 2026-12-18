@@ -1,0 +1,33 @@
+{
+  "days": {
+    "one": "dzień",
+    "few": "dni",
+    "many": "dni",
+    "other": "dnia"
+  },
+  "hours": {
+    "one": "godzina",
+    "few": "godziny",
+    "many": "godzin",
+    "other": "godziny"
+  },
+  "minutes": {
+    "one": "minuta",
+    "few": "minuty",
+    "many": "minut",
+    "other": "minuty"
+  },
+  "seconds": {
+    "one": "sekunda",
+    "few": "sekundy",
+    "many": "sekund",
+    "other": "sekundy"
+  },
+  "editModeHint": "Tryb edycji: przeciągnij odliczanie lub tekst, aby je przenieść, przeciągnij uchwyty, aby zmienić rozmiar i obrócić, oraz kliknij prawym przyciskiem, aby zresetować. Wszystkie zmiany są zapisywane w linku — użyj Udostępnij, aby wysłać swoją stronę.",
+  "editTextPlaceholder": "Dodaj własny tekst",
+  "editBackground": "Edytuj tło",
+  "editMode": "Tryb edycji",
+  "share": "Udostępnij",
+  "resetPosition": "Resetuj pozycję",
+  "resetRotation": "Resetuj obrót"
+}

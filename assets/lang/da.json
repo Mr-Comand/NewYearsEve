@@ -1,0 +1,25 @@
+{
+  "days": {
+    "one": "dag",
+    "other": "dage"
+  },
+  "hours": {
+    "one": "time",
+    "other": "timer"
+  },
+  "minutes": {
+    "one": "minut",
+    "other": "minutter"
+  },
+  "seconds": {
+    "one": "sekund",
+    "other": "sekunder"
+  },
+  "editModeHint": "Redigeringstilstand: træk nedtællingen eller teksten for at flytte den, træk i håndtagene for at skalere og dreje, og højreklik for nulstillingsmuligheder. Alt du ændrer, gemmes i linket — brug Del for at sende din side.",
+  "editTextPlaceholder": "Tilføj brugerdefineret tekst",
+  "editBackground": "Rediger baggrund",
+  "editMode": "Redigeringstilstand",
+  "share": "Del",
+  "resetPosition": "Nulstil position",
+  "resetRotation": "Nulstil rotation"
+}

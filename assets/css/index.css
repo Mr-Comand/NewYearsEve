@@ -1,0 +1,67 @@
+.background-container.hidden {
+    display: none;
+}
+
+#countdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    z-index: 1000;
+}
+
+
+#thanks-text {
+    position: fixed;
+    top: 95%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    white-space: pre-wrap;
+    z-index: 1000;
+}
+
+#firework-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.icon-bar {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1000;
+}
+
+.icon {
+    color: rgba(128, 128, 128, 0.8);
+    background-color: currentColor;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+}
+
+#config-icon {
+    mask-image: url(../icons/settings.svg);
+}
+
+#github-logo {
+    mask-image: url(../icons/brand-github.svg);
+}
+
+#share-icon {
+    mask-image: url(../icons/share.svg);
+}
+

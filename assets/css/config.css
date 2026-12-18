@@ -1,0 +1,154 @@
+body.edit-mode {
+    #countdown,
+    #thanks-text {
+        cursor: move;
+    }
+
+    #thanks-text {
+        min-width: 120px;
+        min-height: 24px;
+        padding: 4px;
+    }
+
+    #countdown:hover,
+    #thanks-text:hover {
+        outline: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    &[data-active-layer="countdown"] #countdown,
+    &[data-active-layer="text"] #thanks-text {
+        outline: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    #countdown.dragging,
+    #thanks-text.dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
+    #edit-handles {
+        display: block;
+    }
+
+    #config-icon {
+        color: #49b2ff;
+    }
+
+    #background-config-icon {
+        mask-image: url(../icons/photo.svg);
+    }
+    &:has(.background-container.hidden) #background-config-icon {
+        mask-image: url(../icons/photo-off.svg);
+    }
+    #thanks-text:empty::before {
+        content: var(--edit-text-placeholder, 'Click to edit text');
+    }
+}
+
+body:not(.edit-mode) {
+    #background-config-icon {
+        display: none;
+    }
+}
+
+#edit-handles {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1001;
+
+    .edit-handle {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%);
+        color: white;
+        filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+        pointer-events: auto;
+        background-color: currentColor;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+
+        &.scale-handle {
+            cursor: nwse-resize;
+            mask-image: url(../icons/arrows-diagonal.svg);
+        }
+
+        &.rotate-handle {
+            cursor: grab;
+            mask-image: url(../icons/reload.svg);
+
+            &.dragging {
+                cursor: grabbing;
+            }
+        }
+    }
+}
+
+#context-menu {
+    display: none;
+    position: fixed;
+    z-index: 1002;
+    padding: 4px;
+    background: rgba(60, 60, 60, 0.95);
+    border: 1px solid rgba(120, 120, 120, 0.9);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 6px 12px;
+        font-size: 14px;
+        color: white;
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+        text-align: left;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+            background: rgba(128, 128, 128, 0.8);
+        }
+
+        &:active {
+            background: rgba(90, 90, 90, 0.9);
+        }
+    }
+}
+
+body.context-menu-open #context-menu {
+    display: block;
+}
+
+#edit-hint {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1002;
+    max-width: min(680px, calc(100vw - 32px));
+    box-sizing: border-box;
+    padding: 10px 16px;
+    font-family: 'YourNewYearFont', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: white;
+    text-align: center;
+    background: rgba(60, 60, 60, 0.95);
+    border: 1px solid rgba(120, 120, 120, 0.9);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+body.edit-mode #edit-hint {
+    display: block;
+}

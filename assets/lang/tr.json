@@ -1,0 +1,21 @@
+{
+  "days": {
+    "other": "gün"
+  },
+  "hours": {
+    "other": "saat"
+  },
+  "minutes": {
+    "other": "dakika"
+  },
+  "seconds": {
+    "other": "saniye"
+  },
+  "editModeHint": "Düzenleme modu: geri sayımı veya metni taşımak için sürükleyin, boyutlandırmak ve döndürmek için tutamaçları sürükleyin ve sıfırlama seçenekleri için sağ tıklayın. Yaptığınız her değişiklik bağlantıda saklanır — sayfanızı göndermek için Paylaş'ı kullanın.",
+  "editTextPlaceholder": "Özel metin ekle",
+  "editBackground": "Arka planı düzenle",
+  "editMode": "Düzenleme modu",
+  "share": "Paylaş",
+  "resetPosition": "Konumu sıfırla",
+  "resetRotation": "Dönüşü sıfırla"
+}

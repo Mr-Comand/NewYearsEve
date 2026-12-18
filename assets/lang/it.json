@@ -1,0 +1,25 @@
+{
+  "days": {
+    "one": "giorno",
+    "other": "giorni"
+  },
+  "hours": {
+    "one": "ora",
+    "other": "ore"
+  },
+  "minutes": {
+    "one": "minuto",
+    "other": "minuti"
+  },
+  "seconds": {
+    "one": "secondo",
+    "other": "secondi"
+  },
+  "editModeHint": "Modalità modifica: trascina il conto alla rovescia o il testo per spostarli, trascina le maniglie per ridimensionare e ruotare e fai clic con il tasto destro per ripristinare. Tutto ciò che modifichi viene salvato nel link: usa Condividi per inviare la tua pagina.",
+  "editTextPlaceholder": "Aggiungi testo personalizzato",
+  "editBackground": "Modifica sfondo",
+  "editMode": "Modalità modifica",
+  "share": "Condividi",
+  "resetPosition": "Reimposta posizione",
+  "resetRotation": "Reimposta rotazione"
+}

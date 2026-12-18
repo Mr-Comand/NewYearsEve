@@ -1,0 +1,25 @@
+{
+  "days": {
+    "one": "päivä",
+    "other": "päivää"
+  },
+  "hours": {
+    "one": "tunti",
+    "other": "tuntia"
+  },
+  "minutes": {
+    "one": "minuutti",
+    "other": "minuuttia"
+  },
+  "seconds": {
+    "one": "sekunti",
+    "other": "sekuntia"
+  },
+  "editModeHint": "Muokkaustila: siirrä laskuria tai tekstiä vetämällä, skaalaa ja kierrä kahvoista ja palauta asetukset napsauttamalla hiiren oikealla painikkeella. Kaikki muutokset tallennetaan linkkiin – käytä Jaa-painiketta lähettääksesi sivusi.",
+  "editTextPlaceholder": "Lisää oma teksti",
+  "editBackground": "Muokkaa taustaa",
+  "editMode": "Muokkaustila",
+  "share": "Jaa",
+  "resetPosition": "Palauta sijainti",
+  "resetRotation": "Palauta kierto"
+}
