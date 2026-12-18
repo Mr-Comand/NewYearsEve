@@ -40,6 +40,9 @@ body.edit-mode {
     &:has(.background-container.hidden) #background-config-icon {
         mask-image: url(../icons/photo-off.svg);
     }
+    #thanks-text:empty::before {
+        content: 'Click to edit text';
+    }
 }
 
 body:not(.edit-mode) {
