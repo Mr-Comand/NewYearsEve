@@ -47,26 +47,23 @@ function decompressUrl(base64String) {
 }
 
 // Event listener for the share icon
-document.getElementById('share-icon').addEventListener('click', () => {
-    const compressedUrl = compressUrl();
-    const shareUrl = compressedUrl ? `${window.location.origin}/s/?c=${compressedUrl}` : window.location.href;
+const shareIcon = document.getElementById('share-icon');
+if (shareIcon) {
+    shareIcon.addEventListener('click', () => {
+        const compressedUrl = compressUrl();
+        const shareUrl = compressedUrl ? `${window.location.origin}/s/?c=${compressedUrl}` : window.location.href;
 
-    if (navigator.share) {
-        navigator.share({
-            title: 'New Year\'s Eve',
-            text: 'Check out this New Year\'s Eve countdown!',
-            url: shareUrl
-        }).catch((error) => console.error('Error sharing:', error));
-    } else {
-        // Fallback for browsers that do not support the Web Share API
-        navigator.clipboard.writeText(shareUrl).then(() => {
-            alert('URL copied to clipboard');
-        }).catch((error) => console.error('Error copying URL to clipboard:', error));
-    }
-});
-
-// Check if a compressed URL is loaded and decompress it
-const compressedParam = new URLSearchParams(window.location.search).get('c');
-if (compressedParam) {
-    decompressUrl(compressedParam);
+        if (navigator.share) {
+            navigator.share({
+                title: 'New Year\'s Eve',
+                text: 'Check out this New Year\'s Eve countdown!',
+                url: shareUrl
+            }).catch((error) => console.error('Error sharing:', error));
+        } else {
+            // Fallback for browsers that do not support the Web Share API
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert('URL copied to clipboard');
+            }).catch((error) => console.error('Error copying URL to clipboard:', error));
+        }
+    });
 }
