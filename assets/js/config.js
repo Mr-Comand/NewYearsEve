@@ -54,6 +54,8 @@ const layers = {
 
 let activeLayerKey = null;
 let editHandles = null;
+let contextMenu = null;
+let contextLayer = null;
 
 function isEditMode() {
     return document.body.classList.contains('edit-mode');
@@ -212,6 +214,14 @@ function saveLayerConfig(layer) {
     setUrlParameter(`${layer.paramPrefix}Rotate`, layer.state.rotate.toFixed(1));
 }
 
+function resetLayer(layer, keys) {
+    for (const key of keys) {
+        layer.state[key] = layer.defaults[key];
+    }
+    renderLayer(layer);
+    saveLayerConfig(layer);
+}
+
 function applyLayerConfig(layer) {
     const readNumber = (name, fallback) => {
         const value = parseFloat(getUrlParameter(name));
@@ -231,6 +241,7 @@ function setEditMode(enabled) {
     if (!enabled) {
         thanksText.blur();
         setActiveLayer(null);
+        hideContextMenu();
     } else {
         if (!activeLayerKey) setActiveLayer('countdown');
     }
@@ -239,6 +250,68 @@ function setEditMode(enabled) {
 
 function toggleEditMode() {
     setEditMode(!isEditMode());
+}
+
+function hideContextMenu() {
+    if (!contextMenu) return;
+    document.body.classList.remove('context-menu-open');
+    contextLayer = null;
+}
+
+function showContextMenu(event, layer) {
+    if (!contextMenu) return;
+    contextLayer = layer;
+    contextMenu.style.left = `${event.clientX}px`;
+    contextMenu.style.top = `${event.clientY}px`;
+    document.body.classList.add('context-menu-open');
+    const rect = contextMenu.getBoundingClientRect();
+    if (rect.right > window.innerWidth) {
+        contextMenu.style.left = `${window.innerWidth - rect.width}px`;
+    }
+    if (rect.bottom > window.innerHeight) {
+        contextMenu.style.top = `${window.innerHeight - rect.height}px`;
+    }
+}
+
+function getLayerKeyFromTarget(target) {
+    return Object.keys(layers).find((key) => document.getElementById(layers[key].id).contains(target));
+}
+
+function setupContextMenu() {
+    contextMenu = document.getElementById('context-menu');
+
+    contextMenu.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => {
+            if (!contextLayer) return;
+            if (button.dataset.action === 'reset-position') {
+                resetLayer(contextLayer, ['top', 'left']);
+            } else if (button.dataset.action === 'reset-rotation') {
+                resetLayer(contextLayer, ['rotate']);
+            }
+            hideContextMenu();
+        });
+    });
+
+    document.addEventListener('contextmenu', (event) => {
+        if (!isEditMode()) return;
+        if (contextMenu.contains(event.target)) return;
+        const targetKey = getLayerKeyFromTarget(event.target);
+        if (targetKey === 'text') return;
+        event.preventDefault();
+        if (targetKey) setActiveLayer(targetKey);
+        if (!activeLayerKey) return;
+        showContextMenu(event, layers[activeLayerKey]);
+    });
+    document.addEventListener('pointerdown', (event) => {
+        if (!contextLayer) return;
+        if (contextMenu.contains(event.target)) return;
+        hideContextMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') hideContextMenu();
+    });
+    window.addEventListener('blur', hideContextMenu);
+    window.addEventListener('resize', hideContextMenu);
 }
 
 function setupDrag(layer) {
@@ -301,6 +374,7 @@ function setupDrag(layer) {
 
 function setupControls() {
     setupEditHandles();
+    setupContextMenu();
     setupDrag(layers.countdown);
     setupDrag(layers.text);
     setEditMode(false);
