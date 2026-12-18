@@ -13,6 +13,46 @@ function getRandomInt(min, max) {
 }
 const shapeCache = {};
 
+const digitPatterns = {
+    '0': ['11111', '10001', '10001', '10001', '10001', '10001', '11111'],
+    '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+    '2': ['11111', '00001', '00001', '11111', '10000', '10000', '11111'],
+    '3': ['11111', '00001', '00001', '11111', '00001', '00001', '11111'],
+    '4': ['10001', '10001', '10001', '11111', '00001', '00001', '00001'],
+    '5': ['11111', '10000', '10000', '11111', '00001', '00001', '11111'],
+    '6': ['11111', '10000', '10000', '11111', '10001', '10001', '11111'],
+    '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+    '8': ['11111', '10001', '10001', '11111', '10001', '10001', '11111'],
+    '9': ['11111', '10001', '10001', '11111', '00001', '00001', '11111']
+};
+
+function generateYearShape(year) {
+    const shape = [];
+    const digitWidth = 6;
+
+    String(year).split('').forEach((digit, digitIndex) => {
+        digitPatterns[digit].forEach((row, y) => {
+            for (let x = 0; x < row.length; x++) {
+                if (row[x] === '1') {
+                    shape.push({
+                        coordinates: {
+                            x: digitIndex * digitWidth + x,
+                            y
+                        },
+                        color: `random${digitIndex + 1}`
+                    });
+                }
+            }
+        });
+    });
+
+    return shape;
+}
+
+function getNextYear() {
+    return new Date().getFullYear() + 1;
+}
+
 async function fetchShapes(endpoint) {
     if (shapeCache[endpoint]) {
         return shapeCache[endpoint];
@@ -31,7 +71,11 @@ async function fetchShapes(endpoint) {
 async function createFireworkShapes(size, scale, firework, shapeType, translationRange) {
     let shape;
     try {
-        shape = await fetchShapes(`/shapes/${shapeType}.json`);
+        if (shapeType === 'year') {
+            shape = generateYearShape(getNextYear());
+        } else {
+            shape = await fetchShapes(`/shapes/${shapeType}.json`);
+        }
     } catch (error) {
         console.error('Failed to fetch shapes:', error);
         return;
@@ -204,7 +248,7 @@ function generateflainr(type, firework, size, height, randomColor, scale, flash)
             break;
 
         case 7:
-            createFireworkShapes(size, scale, firework, 'jahr', 100);
+            createFireworkShapes(size, scale, firework, 'year', 100);
             break;
 
         case 8:
