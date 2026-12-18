@@ -15,8 +15,8 @@
     "one": "seconde",
     "other": "seconden"
   },
-  "editModeHint": "Bewerkingsmodus: sleep de aftelling of de tekst om deze te verplaatsen, sleep de handvatten om te schalen en te draaien en klik met de rechtermuisknop om te resetten.",
-  "editTextPlaceholder": "Klik om tekst te bewerken",
+  "editModeHint": "Bewerkingsmodus: sleep de aftelling of de tekst om deze te verplaatsen, sleep de handvatten om te schalen en te draaien en klik met de rechtermuisknop om te resetten. Alles wat je wijzigt wordt in de link opgeslagen — gebruik Delen om je pagina te versturen.",
+  "editTextPlaceholder": "Aangepaste tekst toevoegen",
   "editBackground": "Achtergrond bewerken",
   "editMode": "Bewerkingsmodus",
   "share": "Delen",

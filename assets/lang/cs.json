@@ -23,8 +23,8 @@
     "many": "sekund",
     "other": "sekundy"
   },
-  "editModeHint": "Režim úprav: přetáhněte odpočet nebo text pro jejich přesunutí, přetáhněte úchyty pro změnu velikosti a otočení a klikněte pravým tlačítkem pro možnosti resetování.",
-  "editTextPlaceholder": "Klikněte pro úpravu textu",
+  "editModeHint": "Režim úprav: přetáhněte odpočet nebo text pro jejich přesunutí, přetáhněte úchyty pro změnu velikosti a otočení a klikněte pravým tlačítkem pro možnosti resetování. Vše, co změníte, se uloží do odkazu – použijte Sdílet k odeslání své stránky.",
+  "editTextPlaceholder": "Přidat vlastní text",
   "editBackground": "Upravit pozadí",
   "editMode": "Režim úprav",
   "share": "Sdílet",

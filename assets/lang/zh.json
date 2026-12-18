@@ -11,8 +11,8 @@
   "seconds": {
     "other": "秒"
   },
-  "editModeHint": "编辑模式：拖动倒计时或文本即可移动，拖动控制点可缩放和旋转，右键单击可重置。",
-  "editTextPlaceholder": "点击编辑文本",
+  "editModeHint": "编辑模式：拖动倒计时或文本即可移动，拖动控制点可缩放和旋转，右键单击可重置。你的所有更改都会保存在链接中——使用“分享”发送你的页面。",
+  "editTextPlaceholder": "添加自定义文本",
   "editBackground": "编辑背景",
   "editMode": "编辑模式",
   "share": "分享",

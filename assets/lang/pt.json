@@ -15,8 +15,8 @@
     "one": "segundo",
     "other": "segundos"
   },
-  "editModeHint": "Modo de edição: arraste a contagem regressiva ou o texto para mover, arraste as alças para redimensionar e girar, e clique com o botão direito para redefinir.",
-  "editTextPlaceholder": "Clique para editar o texto",
+  "editModeHint": "Modo de edição: arraste a contagem regressiva ou o texto para mover, arraste as alças para redimensionar e girar, e clique com o botão direito para redefinir. Tudo o que você altera fica salvo no link — use Compartilhar para enviar sua página.",
+  "editTextPlaceholder": "Adicionar texto personalizado",
   "editBackground": "Editar fundo",
   "editMode": "Modo de edição",
   "share": "Compartilhar",

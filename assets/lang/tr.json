@@ -11,8 +11,8 @@
   "seconds": {
     "other": "saniye"
   },
-  "editModeHint": "Düzenleme modu: geri sayımı veya metni taşımak için sürükleyin, boyutlandırmak ve döndürmek için tutamaçları sürükleyin ve sıfırlama seçenekleri için sağ tıklayın.",
-  "editTextPlaceholder": "Metni düzenlemek için tıklayın",
+  "editModeHint": "Düzenleme modu: geri sayımı veya metni taşımak için sürükleyin, boyutlandırmak ve döndürmek için tutamaçları sürükleyin ve sıfırlama seçenekleri için sağ tıklayın. Yaptığınız her değişiklik bağlantıda saklanır — sayfanızı göndermek için Paylaş'ı kullanın.",
+  "editTextPlaceholder": "Özel metin ekle",
   "editBackground": "Arka planı düzenle",
   "editMode": "Düzenleme modu",
   "share": "Paylaş",

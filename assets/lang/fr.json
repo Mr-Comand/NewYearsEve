@@ -15,8 +15,8 @@
     "one": "seconde",
     "other": "secondes"
   },
-  "editModeHint": "Mode édition : faites glisser le compte à rebours ou le texte pour le déplacer, faites glisser les poignées pour redimensionner et pivoter, et cliquez avec le bouton droit pour réinitialiser.",
-  "editTextPlaceholder": "Cliquez pour modifier le texte",
+  "editModeHint": "Mode édition : faites glisser le compte à rebours ou le texte pour le déplacer, faites glisser les poignées pour redimensionner et pivoter, et cliquez avec le bouton droit pour réinitialiser. Toutes vos modifications sont enregistrées dans le lien — utilisez Partager pour envoyer votre page.",
+  "editTextPlaceholder": "Ajouter un texte personnalisé",
   "editBackground": "Modifier l'arrière-plan",
   "editMode": "Mode édition",
   "share": "Partager",

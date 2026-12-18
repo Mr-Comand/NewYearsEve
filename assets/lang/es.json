@@ -15,8 +15,8 @@
     "one": "segundo",
     "other": "segundos"
   },
-  "editModeHint": "Modo de edición: arrastra la cuenta atrás o el texto para moverlos, arrastra los tiradores para escalar y rotar, y haz clic derecho para restablecer.",
-  "editTextPlaceholder": "Haz clic para editar el texto",
+  "editModeHint": "Modo de edición: arrastra la cuenta atrás o el texto para moverlos, arrastra los tiradores para escalar y rotar, y haz clic derecho para restablecer. Todo lo que cambias se guarda en el enlace: usa Compartir para enviar tu página.",
+  "editTextPlaceholder": "Añadir texto personalizado",
   "editBackground": "Editar fondo",
   "editMode": "Modo de edición",
   "share": "Compartir",
