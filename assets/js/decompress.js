@@ -30,7 +30,7 @@ function decompressUrl(base64String) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const compressedParam = new URLSearchParams(window.location.search).get('c');
+    const compressedParam = window.location.hash.slice(1);
     if (compressedParam) {
         decompressUrl(compressedParam);
     } else {

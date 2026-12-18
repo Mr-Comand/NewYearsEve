@@ -55,7 +55,7 @@ const shareIcon = document.getElementById('share-icon');
 if (shareIcon) {
     shareIcon.addEventListener('click', () => {
         const compressedUrl = compressUrl();
-        const shareUrl = compressedUrl ? `${window.location.origin}/s/?c=${compressedUrl}` : window.location.href;
+        const shareUrl = compressedUrl ? `${window.location.origin}/s/#${compressedUrl}` : window.location.href;
 
         if (navigator.share) {
             navigator.share({
