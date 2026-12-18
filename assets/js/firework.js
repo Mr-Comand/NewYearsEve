@@ -243,7 +243,7 @@ function generateflainr(type, firework, size, height, randomColor, scale, flash)
             break;
 
         case -3:
-            createFireworkShapes(size, scale, firework, 'jahr_', 150);
+            createFireworkShapes(size, scale, firework, 'year', 150);
             break;
 
         case 6:

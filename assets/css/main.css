@@ -210,7 +210,7 @@ img.background {
 }
 @font-face {
 font-family: 'YourNewYearFont'; /* Replace 'YourNewYearFont' with the desired font name */
-src: url('/Roboto.ttf') format('truetype'); /* Adjust the path based on your project structure */
+src: url('/assets/fonts/Roboto.ttf') format('truetype');
 font-weight: normal;
 font-style: normal;
 }
