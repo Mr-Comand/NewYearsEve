@@ -49,8 +49,11 @@ function generateYearShape(year) {
     return shape;
 }
 
-function getNextYear() {
-    return new Date().getFullYear() + 1;
+function getFireworkYear() {
+    const now = new Date();
+    return now.getMonth() <= 1
+        ? now.getFullYear()
+        : now.getFullYear() + 1;
 }
 
 async function fetchShapes(endpoint) {
@@ -72,7 +75,7 @@ async function createFireworkShapes(size, scale, firework, shapeType, translatio
     let shape;
     try {
         if (shapeType === 'year') {
-            shape = generateYearShape(getNextYear());
+            shape = generateYearShape(getFireworkYear());
         } else {
             shape = await fetchShapes(`/shapes/${shapeType}.json`);
         }

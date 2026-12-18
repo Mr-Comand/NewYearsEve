@@ -264,8 +264,11 @@
         return shape;
     }
 
-    function getNextYear() {
-        return new Date().getFullYear() + 1;
+    function getFireworkYear() {
+        const now = new Date();
+        return now.getMonth() <= 1
+            ? now.getFullYear()
+            : now.getFullYear() + 1;
     }
 
     function updateCountdown() {
@@ -474,7 +477,7 @@
 
                 case -3:
                     color1 = generateRandomIntenseColor();
-                    const jahr_ = generateYearShape(getNextYear()).map(([coordinates]) => [coordinates, color1]);
+                    const jahr_ = generateYearShape(getFireworkYear()).map(([coordinates]) => [coordinates, color1]);
                     var rotateDeg = getRandomInt(-45, 45);
                     for (const [coordinates, color] of jahr_) {
                         const [x, y] = [coordinates.x, coordinates.y];
@@ -612,7 +615,7 @@
                     color3 = generateRandomIntenseColor();
                     color4 = generateRandomIntenseColor();
                     const yearColors = [color1, color2, color3, color4];
-                    const jahr = generateYearShape(getNextYear()).map(([coordinates, colorName]) => {
+                    const jahr = generateYearShape(getFireworkYear()).map(([coordinates, colorName]) => {
                         const digitIndex = parseInt(colorName.replace('color', ''), 10) - 1;
                         return [coordinates, yearColors[digitIndex]];
                     });
