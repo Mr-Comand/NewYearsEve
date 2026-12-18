@@ -5,6 +5,15 @@ body {
 
 }
 
+.background-container {
+    pointer-events: none;
+    user-select: none;
+
+    img {
+        pointer-events: none;
+    }
+}
+
 .firework {
     --scale: 1;
     position: absolute;
