@@ -1,42 +1,88 @@
+body.edit-mode {
+    #countdown,
+    #thanks-text {
+        cursor: move;
+    }
 
+    #thanks-text {
+        min-width: 120px;
+        min-height: 24px;
+        padding: 4px;
+    }
 
-.config-menu {
+    #countdown:hover,
+    #thanks-text:hover {
+        outline: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    &[data-active-layer="countdown"] #countdown,
+    &[data-active-layer="text"] #thanks-text {
+        outline: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    #countdown.dragging,
+    #thanks-text.dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
+    #edit-handles {
+        display: block;
+    }
+
+    #config-icon {
+        color: #49b2ff;
+    }
+
+    #background-config-icon {
+        mask-image: url(../icons/photo.svg);
+    }
+    &:has(.background-container.hidden) #background-config-icon {
+        mask-image: url(../icons/photo-off.svg);
+    }
+}
+
+body:not(.edit-mode) {
+    #background-config-icon {
+        display: none;
+    }
+}
+
+#edit-handles {
     display: none;
     position: fixed;
-    bottom: 50px;
-    right: 10px;
-    width: 260px;
-    max-height: calc(100vh - 70px);
-    overflow-y: auto;
-    padding: 12px;
-    box-sizing: border-box;
-    font-size: 14px;
-    color: white;
-    background: rgba(128, 128, 128, 0.8);
-    border: 5px solid rgba(100, 100, 100, 0.8);
-    border-radius: 10px;
-    z-index: 1000;
-}
+    inset: 0;
+    pointer-events: none;
+    z-index: 1001;
 
-.config-menu label,
-.config-menu div {
-    margin-bottom: 10px;
-}
+    .edit-handle {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%);
+        color: white;
+        filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+        pointer-events: auto;
+        background-color: currentColor;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
 
-.config-menu button {
-    margin: 2px;
-    padding: 5px 10px;
-    background-color: #555;
-    color: white;
-    border: 1px solid #777;
-    border-radius: 4px;
-    cursor: pointer;
-}
+        &.scale-handle {
+            cursor: nwse-resize;
+            mask-image: url(../icons/arrows-diagonal.svg);
+        }
 
-.config-menu button:hover {
-    background-color: #666;
-}
+        &.rotate-handle {
+            cursor: grab;
+            mask-image: url(../icons/reload.svg);
 
-.config-menu button:active {
-    background-color: #444;
+            &.dragging {
+                cursor: grabbing;
+            }
+        }
+    }
 }

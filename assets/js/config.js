@@ -16,26 +16,12 @@ function setUrlParameter(name, value) {
     window.history.replaceState({}, '', query ? `${window.location.pathname}?${query}` : window.location.pathname);
 }
 
-// Hide or show background images based on the checkbox state
+// Hide or show background images
 function toggleBackground() {
-    const checkbox = document.getElementById('toggle-bg');
     const backgroundContainer = document.getElementById('background-container');
-    if (checkbox.checked) {
-        backgroundContainer.classList.add('hidden');
-        setUrlParameter('disableImages', 'true');
-    } else {
-        backgroundContainer.classList.remove('hidden');
-        setUrlParameter('disableImages', '');
-    }
+    const hidden = backgroundContainer.classList.toggle('hidden');
+    setUrlParameter('disableImages', hidden ? 'true' : '');
 }
-
-// Show/hide config menu
-document.getElementById('config-icon').addEventListener('click', () => {
-    const configMenu = document.getElementById('config-menu');
-    configMenu.style.display = configMenu.style.display === 'none' ? 'block' : 'none';
-});
-
-// Set the checkbox state based on the URL parameter
 
 const countdownState = {
     top: 50,
@@ -84,9 +70,11 @@ function renderLayer(layer) {
 
 function setActiveLayer(key) {
     activeLayerKey = key;
-    Object.entries(layers).forEach(([layerKey, layer]) => {
-        document.getElementById(layer.id).classList.toggle('editing', layerKey === key);
-    });
+    if (key) {
+        document.body.dataset.activeLayer = key;
+    } else {
+        delete document.body.dataset.activeLayer;
+    }
     updateEditHandles();
 }
 
@@ -100,17 +88,11 @@ function getLayerCenter(layer) {
 
 function updateEditHandles() {
     if (!editHandles) return;
-    if (!isEditMode() || !activeLayerKey) {
-        editHandles.style.display = 'none';
-        return;
-    }
+    if (!isEditMode() || !activeLayerKey) return;
     const layer = layers[activeLayerKey];
     const element = document.getElementById(layer.id);
     const rect = element.getBoundingClientRect();
-    if (rect.width === 0 && rect.height === 0) {
-        editHandles.style.display = 'none';
-        return;
-    }
+    if (rect.width === 0 && rect.height === 0) return;
 
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -132,7 +114,6 @@ function updateEditHandles() {
     scaleHandle.style.top = `${scalePoint.y}px`;
     rotateHandle.style.left = `${rotatePoint.x}px`;
     rotateHandle.style.top = `${rotatePoint.y}px`;
-    editHandles.style.display = 'block';
 }
 
 function setupScaleHandle(handle) {
@@ -218,14 +199,8 @@ function setupRotateHandle(handle) {
     handle.addEventListener('pointercancel', stopDragging);
 }
 
-function createEditHandles() {
-    editHandles = document.createElement('div');
-    editHandles.id = 'edit-handles';
-    editHandles.innerHTML = `
-        <div class="edit-handle scale-handle" title="Drag to resize"></div>
-        <div class="edit-handle rotate-handle" title="Drag to rotate"></div>
-    `;
-    document.body.appendChild(editHandles);
+function setupEditHandles() {
+    editHandles = document.getElementById('edit-handles');
     setupScaleHandle(editHandles.querySelector('.scale-handle'));
     setupRotateHandle(editHandles.querySelector('.rotate-handle'));
 }
@@ -250,26 +225,20 @@ function applyLayerConfig(layer) {
 }
 
 function setEditMode(enabled) {
-    const checkbox = document.getElementById('toggle-edit');
-    const countdown = document.getElementById('countdown');
     const thanksText = document.getElementById('thanks-text');
-    checkbox.checked = enabled;
     document.body.classList.toggle('edit-mode', enabled);
-    countdown.classList.toggle('editable', enabled);
-    thanksText.classList.toggle('editable', enabled);
     thanksText.contentEditable = enabled ? 'true' : 'false';
     if (!enabled) {
         thanksText.blur();
         setActiveLayer(null);
     } else {
-        document.body.style.cursor = 'default';
         if (!activeLayerKey) setActiveLayer('countdown');
     }
     updateEditHandles();
 }
 
 function toggleEditMode() {
-    setEditMode(document.getElementById('toggle-edit').checked);
+    setEditMode(!isEditMode());
 }
 
 function setupDrag(layer) {
@@ -285,7 +254,7 @@ function setupDrag(layer) {
     element.addEventListener('dragstart', (event) => event.preventDefault());
 
     element.addEventListener('pointerdown', (event) => {
-        if (!element.classList.contains('editable') || event.button !== 0) return;
+        if (!isEditMode() || event.button !== 0) return;
         setActiveLayer(Object.keys(layers).find((key) => layers[key] === layer));
         pointerDown = true;
         pointerId = event.pointerId;
@@ -331,7 +300,7 @@ function setupDrag(layer) {
 }
 
 function setupControls() {
-    createEditHandles();
+    setupEditHandles();
     setupDrag(layers.countdown);
     setupDrag(layers.text);
     setEditMode(false);
@@ -358,14 +327,13 @@ function loadThanksText() {
 // Event listener for live updating the custom thanks text
 document.getElementById('thanks-text').addEventListener('input', updateThanksTextFromElement);
 
-function setCheckboxState() {
-    const checkbox = document.getElementById('toggle-bg');
-    checkbox.checked = getUrlParameter('disableImages') === 'true';
-    toggleBackground();
+function applyBackgroundState() {
+    const backgroundContainer = document.getElementById('background-container');
+    backgroundContainer.classList.toggle('hidden', getUrlParameter('disableImages') === 'true');
 }
 
-// Call the functions to set the checkbox state and apply the initial configuration
-setCheckboxState();
+// Call the functions to apply the initial configuration
+applyBackgroundState();
 applyLayerConfig(layers.countdown);
 applyLayerConfig(layers.text);
 setupControls();

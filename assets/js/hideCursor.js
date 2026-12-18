@@ -1,7 +1,7 @@
 let cursorTimeout;
 
 function hideCursor() {
-    if (document.getElementById('countdown').classList.contains('editable')) return;
+    if (document.body.classList.contains('edit-mode')) return;
     document.body.style.cursor = 'none';
 }
 

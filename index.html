@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="./assets/css/main.css">
     <link rel="stylesheet" href="./assets/css/index.css">
     <link rel="stylesheet" href="./assets/css/config.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.0.4/pako.min.js"></script>
     <title>New Year's Eve</title>
 </head>
@@ -23,21 +22,21 @@
         <img src="assets/images/Foreground.png" height="100%" class="for background">
     </div>
 
-    <i class="fas fa-cog config-icon" id="config-icon" title="Config"></i>
-    <i class="fab fa-github github-logo" id="github-logo" title="GitHub"
-        onclick="window.open('https://github.com/Mr-Comand/NewYearsEve/', '_blank')"></i>
-    <i class="fas fa-share-alt share-icon" id="share-icon" title="Share"></i>
-
-    <div class="config-menu" id="config-menu">
-        <label>
-            <input type="checkbox" id="toggle-bg" onchange="toggleBackground()"> Hide Background Images
-        </label>
-        <label>
-            <input type="checkbox" id="toggle-edit" onchange="toggleEditMode()"> Enable Edit Mode
-        </label>
+    <div class="icon-bar">
+        <span class="icon" id="background-config-icon" title="Edit Background" onclick="toggleBackground()"></span>
+        <span class="icon" id="config-icon" title="Config" onclick="toggleEditMode()"></span>
+        <span class="icon logo" id="github-logo" title="GitHub"
+            onclick="window.open('https://github.com/Mr-Comand/NewYearsEve/', '_blank')"></span>
+        <span class="icon" id="share-icon" title="Share"></span>
     </div>
 
+
     <div id="firework-container"></div>
+
+    <div id="edit-handles">
+        <div class="edit-handle scale-handle" title="Drag to resize"></div>
+        <div class="edit-handle rotate-handle" title="Drag to rotate"></div>
+    </div>
 
     <script src="assets/js/countdown.js"></script>
     <script src="assets/js/firework.js"></script>

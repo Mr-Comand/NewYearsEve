@@ -12,61 +12,6 @@
     z-index: 1000;
 }
 
-#countdown.editable,
-#thanks-text.editable {
-    cursor: move;
-}
-
-#thanks-text.editable {
-    min-width: 120px;
-    min-height: 24px;
-    padding: 4px;
-}
-
-#countdown.editable:hover,
-#thanks-text.editable:hover,
-#countdown.editing,
-#thanks-text.editing {
-    outline: 1px dashed rgba(255, 255, 255, 0.4);
-}
-
-#countdown.editable.dragging,
-#thanks-text.editable.dragging {
-    cursor: grabbing;
-    user-select: none;
-}
-
-#edit-handles {
-    display: none;
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1001;
-}
-
-.edit-handle {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    box-sizing: border-box;
-    transform: translate(-50%, -50%);
-    background: rgba(128, 128, 128, 0.9);
-    border: 1px solid white;
-    border-radius: 50%;
-    pointer-events: auto;
-}
-
-.edit-handle.scale-handle {
-    cursor: nwse-resize;
-}
-
-.edit-handle.rotate-handle {
-    cursor: grab;
-}
-
-.edit-handle.rotate-handle.dragging {
-    cursor: grabbing;
-}
 
 #thanks-text {
     position: fixed;
@@ -87,22 +32,36 @@
     overflow: hidden;
 }
 
-.config-icon,
-.github-logo,
-.share-icon {
-    color: rgba(128, 128, 128, 0.8);
+.icon-bar {
     position: fixed;
     bottom: 10px;
     right: 10px;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     z-index: 1000;
-    font-size: 24px;
 }
 
-.config-icon {
-    right: 50px;
+.icon {
+    color: rgba(128, 128, 128, 0.8);
+    background-color: currentColor;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
 }
 
-.share-icon {
-    right: 90px;
+#config-icon {
+    mask-image: url(../icons/settings.svg);
 }
+
+#github-logo {
+    mask-image: url(../icons/brand-github.svg);
+}
+
+#share-icon {
+    mask-image: url(../icons/share.svg);
+}
+
