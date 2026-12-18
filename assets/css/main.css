@@ -223,6 +223,9 @@ img.background {
     z-index: 1000;
     text-align: center;
     font-size: 24px;
-    width: 100vw;
     font-family: 'YourNewYearFont';
+}
+
+#countdown p {
+    margin: 0;
 }

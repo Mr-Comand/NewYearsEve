@@ -1,0 +1,42 @@
+
+
+.config-menu {
+    display: none;
+    position: fixed;
+    bottom: 50px;
+    right: 10px;
+    width: 260px;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: white;
+    background: rgba(128, 128, 128, 0.8);
+    border: 5px solid rgba(100, 100, 100, 0.8);
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.config-menu label,
+.config-menu div {
+    margin-bottom: 10px;
+}
+
+.config-menu button {
+    margin: 2px;
+    padding: 5px 10px;
+    background-color: #555;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.config-menu button:hover {
+    background-color: #666;
+}
+
+.config-menu button:active {
+    background-color: #444;
+}

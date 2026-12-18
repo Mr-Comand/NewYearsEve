@@ -2,6 +2,91 @@
     display: none;
 }
 
+#countdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    z-index: 1000;
+}
+
+#countdown.editable,
+#thanks-text.editable {
+    cursor: move;
+}
+
+#thanks-text.editable {
+    min-width: 120px;
+    min-height: 24px;
+    padding: 4px;
+}
+
+#countdown.editable:hover,
+#thanks-text.editable:hover,
+#countdown.editing,
+#thanks-text.editing {
+    outline: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+#countdown.editable.dragging,
+#thanks-text.editable.dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+
+#edit-handles {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1001;
+}
+
+.edit-handle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    background: rgba(128, 128, 128, 0.9);
+    border: 1px solid white;
+    border-radius: 50%;
+    pointer-events: auto;
+}
+
+.edit-handle.scale-handle {
+    cursor: nwse-resize;
+}
+
+.edit-handle.rotate-handle {
+    cursor: grab;
+}
+
+.edit-handle.rotate-handle.dragging {
+    cursor: grabbing;
+}
+
+#thanks-text {
+    position: fixed;
+    top: 95%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    white-space: pre-wrap;
+    z-index: 1000;
+}
+
+#firework-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
 .config-icon,
 .github-logo,
 .share-icon {
@@ -20,71 +105,4 @@
 
 .share-icon {
     right: 90px;
-}
-
-.config-menu {
-    cursor: default;
-    display: none;
-    position: fixed;
-    bottom: 50px;
-    right: 10px;
-    background: rgba(128, 128, 128, 0.8);
-    border: 5px solid rgba(100, 100, 100, 0.8);
-    border-radius: 10px;
-    padding: 10px;
-    z-index: 1000;
-}
-
-.config-menu label,
-.config-menu div {
-    margin-bottom: 10px;
-}
-
-.config-menu button {
-    margin: 2px;
-    padding: 5px 10px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.config-menu button:hover {
-    background-color: #0056b3;
-}
-
-#countdown {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    font-size: 24px;
-    z-index: 1000;
-}
-
-#thanks-text {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: white;
-    font-size: 18px;
-    z-index: 1000;
-}
-
-#thanks-input {
-    resize: both;
-    overflow: auto;
-    width: 100%;
-    height: 50px;
-    box-sizing: border-box;
-}
-
-#firework-container {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
 }

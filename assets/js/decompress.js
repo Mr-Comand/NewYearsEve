@@ -4,6 +4,10 @@ const paramAliases = {
     countdownLeft: 'cl',
     countdownScale: 'cs',
     countdownRotate: 'cr',
+    textTop: 'xt',
+    textLeft: 'xl',
+    textScale: 'xs',
+    textRotate: 'xr',
     thanksText: 'tt'
 };
 

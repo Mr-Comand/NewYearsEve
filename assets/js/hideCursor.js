@@ -1,16 +1,16 @@
 let cursorTimeout;
 
 function hideCursor() {
+    if (document.getElementById('countdown').classList.contains('editable')) return;
     document.body.style.cursor = 'none';
 }
 
 function resetCursorTimeout() {
     document.body.style.cursor = 'default';
     clearTimeout(cursorTimeout);
-    cursorTimeout = setTimeout(hideCursor, 1000); // Hide cursor after 3 seconds of inactivity
+    cursorTimeout = setTimeout(hideCursor, 1000);
 }
 
 document.addEventListener('mousemove', resetCursorTimeout);
 
-// Initialize the cursor timeout
 resetCursorTimeout();
