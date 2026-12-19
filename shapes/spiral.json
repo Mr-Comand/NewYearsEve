@@ -1,0 +1,352 @@
+[
+  {
+    "coordinates": {
+      "x": 6.9,
+      "y": 6.5
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.97,
+      "y": 6.7
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.92,
+      "y": 6.95
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.74,
+      "y": 7.18
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.44,
+      "y": 7.33
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.06,
+      "y": 7.33
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.68,
+      "y": 7.16
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.38,
+      "y": 6.81
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.25,
+      "y": 6.32
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.33,
+      "y": 5.78
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.65,
+      "y": 5.28
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.19,
+      "y": 4.94
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.86,
+      "y": 4.84
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 7.55,
+      "y": 5.03
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.14,
+      "y": 5.52
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.51,
+      "y": 6.24
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.55,
+      "y": 7.09
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.22,
+      "y": 7.93
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 7.56,
+      "y": 8.59
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.64,
+      "y": 8.95
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.61,
+      "y": 8.91
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 4.65,
+      "y": 8.43
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 3.94,
+      "y": 7.58
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 3.61,
+      "y": 6.46
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 3.77,
+      "y": 5.27
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 4.41,
+      "y": 4.2
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.47,
+      "y": 3.46
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.78,
+      "y": 3.19
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.12,
+      "y": 3.48
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 9.28,
+      "y": 4.31
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 10.03,
+      "y": 5.58
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 10.21,
+      "y": 7.08
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 9.76,
+      "y": 8.56
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.73,
+      "y": 9.78
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 7.25,
+      "y": 10.51
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 5.57,
+      "y": 10.58
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 3.95,
+      "y": 9.96
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 2.69,
+      "y": 8.71
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 2.02,
+      "y": 7.02
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 2.08,
+      "y": 5.16
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 2.9,
+      "y": 3.44
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 4.37,
+      "y": 2.16
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 6.28,
+      "y": 1.56
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.31,
+      "y": 1.78
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 10.11,
+      "y": 2.82
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 11.38,
+      "y": 4.52
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 11.87,
+      "y": 6.64
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 11.47,
+      "y": 8.82
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 10.21,
+      "y": 10.69
+    },
+    "color": "random1"
+  },
+  {
+    "coordinates": {
+      "x": 8.26,
+      "y": 11.92
+    },
+    "color": "random1"
+  }
+]

@@ -109,8 +109,9 @@ async function createFireworkShapes(size, scale, firework, shapeType, translatio
         head.style.setProperty("--translateX_v", translateX + "px");
         head.style.setProperty("--rotateDeg_v", rotateDeg + "px");
         head.style.setProperty("background-color", color);
-
         head.classList.add("head");
+        if (getRandomInt(0, 99) < 2) head.classList.add("flash");
+
         firework.appendChild(head);
         firework.style.setProperty("--scale", scale / 2);
     }
@@ -202,7 +203,7 @@ function createFirework(sequenz) {
     const randomColor = generateRandomIntenseColor();
     var type;
     if (sequenz == 0) {
-        type = getRandomInt(1, 9);
+        type = getRandomInt(1, 15);
     } else {
         type = -1 * sequenz
     }
@@ -260,6 +261,30 @@ function generateflainr(type, firework, size, height, randomColor, scale, flash)
 
         case 9:
             createFireworkShapes(size, scale, firework, 'sekt', 100);
+            break;
+
+        case 10:
+            createFireworkShapes(size, scale, firework, 'heart', 100);
+            break;
+
+        case 11:
+            createFireworkShapes(size, scale, firework, 'star', 100);
+            break;
+
+        case 12:
+            createFireworkShapes(size, scale, firework, 'spiral', 100);
+            break;
+
+        case 13:
+            createFireworkShapes(size, scale, firework, 'ring', 100);
+            break;
+
+        case 14:
+            createFireworkShapes(size, scale, firework, 'snowflake', 100);
+            break;
+
+        case 15:
+            createFireworkShapes(size, scale, firework, 'gift', 100);
             break;
 
         default:
