@@ -15,16 +15,11 @@
     <div id="countdown"></div>
     <div id="thanks-text"></div>
 
-    <div id="background-container" class="background-container">
-        <img src="assets/images/Background.png" height="100%" class="back background">
-        <img src="assets/images/Hill.png" height="100%" class="hill background">
-        <img src="assets/images/Middleground.png" height="100%" class="midd background">
-        <img src="assets/images/Foreground.png" height="100%" class="for background">
-    </div>
+    <div id="background-container" class="background-container"></div>
 
     <div class="icon-bar">
         <span class="icon" id="background-config-icon" title="Edit Background" data-i18n-title="editBackground"
-            onclick="toggleBackground()"></span>
+            onclick="toggleBackgroundMenu()"></span>
         <span class="icon" id="config-icon" title="Config" onclick="toggleEditMode()"></span>
         <span class="icon logo" id="github-logo" title="GitHub"
             onclick="window.open('https://github.com/Mr-Comand/NewYearsEve/', '_blank')"></span>
@@ -43,6 +38,8 @@
         <button type="button" data-action="reset-position" data-i18n="resetPosition">Reset Position</button>
         <button type="button" data-action="reset-rotation" data-i18n="resetRotation">Reset Rotation</button>
     </div>
+
+    <div id="background-menu"></div>
 
     <div id="edit-hint" data-i18n="editModeHint"></div>
 

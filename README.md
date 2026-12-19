@@ -6,7 +6,7 @@ This project is a web application that displays a countdown to New Year's Eve wi
 
 - Countdown to New Year's Eve
 - Fireworks display
-- Configurable background images
+- Selectable background scenes, including no background at all
 - Configurable countdown position, scale, and rotation
 
 ## Getting Started
@@ -48,10 +48,22 @@ The Docker image for this project is available on GitHub Container Registry:
 # Configuration
 The application includes a configuration menu that allows you to:
 
-* Hide background images
+* Choose a background scene, or turn the background off entirely
 * Adjust the countdown position
 * Scale the countdown
 * Rotate the countdown
+
+## Backgrounds
+Every background scene lives in its own folder under `assets/images/<id>/`, for example `assets/images/default/`. A scene may contain any subset of these layers:
+
+| Layer | File | z-index |
+| --- | --- | --- |
+| Back | `Background.png` | 0 |
+| Hill | `Hill.png` | 5 |
+| Middles | `Middleground.png` | 5 |
+| Foreground | `Foreground.png` | 15 |
+
+To add a scene, create the folder with any of those files and register it in the `backgrounds` object in [assets/js/config.js](assets/js/config.js), adding a translation key for its title. The selected scene is stored in the `background` URL parameter (`default` is omitted, `none` disables the background).
 
 
 # License

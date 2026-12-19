@@ -16,12 +16,30 @@ function setUrlParameter(name, value) {
     window.history.replaceState({}, '', query ? `${window.location.pathname}?${query}` : window.location.pathname);
 }
 
-// Hide or show background images
-function toggleBackground() {
-    const backgroundContainer = document.getElementById('background-container');
-    const hidden = backgroundContainer.classList.toggle('hidden');
-    setUrlParameter('disableImages', hidden ? 'true' : '');
-}
+// Layer stacks are drawn in this order; a background may provide any subset.
+const backgroundLayerClasses = {
+    back: 'back',
+    hill: 'hill',
+    midd: 'midd',
+    for: 'for'
+};
+
+// Each entry is a folder under assets/images/ holding its own layer files.
+const backgrounds = {
+    default: {
+        titleKey: 'backgroundDefault',
+        layers: {
+            back: 'Background.png',
+            hill: 'Hill.png',
+            midd: 'Middleground.png',
+            for: 'Foreground.png'
+        }
+    },
+    none: { titleKey: 'backgroundNone', layers: null }
+};
+
+const DEFAULT_BACKGROUND_ID = 'default';
+const NO_BACKGROUND_ID = 'none';
 
 const countdownState = {
     top: 50,
@@ -56,6 +74,114 @@ let activeLayerKey = null;
 let editHandles = null;
 let contextMenu = null;
 let contextLayer = null;
+let backgroundMenu = null;
+let activeBackgroundId = DEFAULT_BACKGROUND_ID;
+
+function getBackgroundIdFromUrl() {
+    const value = getUrlParameter('background');
+    if (value === NO_BACKGROUND_ID) return NO_BACKGROUND_ID;
+    if (value && backgrounds[value]) return value;
+    // Legacy links used disableImages=true.
+    if (getUrlParameter('disableImages') === 'true') return NO_BACKGROUND_ID;
+    return DEFAULT_BACKGROUND_ID;
+}
+
+function renderBackground(id) {
+    const container = document.getElementById('background-container');
+    if (!backgrounds[id]) id = DEFAULT_BACKGROUND_ID;
+    const group = backgrounds[id];
+    const layers = group.layers || {};
+    container.innerHTML = '';
+    for (const [key, className] of Object.entries(backgroundLayerClasses)) {
+        const file = layers[key];
+        if (!file) continue;
+        const image = document.createElement('img');
+        image.src = `assets/images/${id}/${file}`;
+        image.setAttribute('height', '100%');
+        image.className = `${className} background`;
+        container.appendChild(image);
+    }
+    container.classList.toggle('hidden', Object.values(layers).length === 0);
+    activeBackgroundId = id;
+}
+
+function saveBackground(id) {
+    let value = '';
+    if (id === NO_BACKGROUND_ID) {
+        value = NO_BACKGROUND_ID;
+    } else if (id !== DEFAULT_BACKGROUND_ID) {
+        value = id;
+    }
+    // Clear the legacy flag so it cannot override the new selection on reload.
+    setUrlParameter('disableImages', '');
+    setUrlParameter('background', value);
+}
+
+function setBackground(id) {
+    if (!backgrounds[id]) return;
+    renderBackground(id);
+    saveBackground(id);
+    updateBackgroundMenuSelection();
+}
+
+function updateBackgroundMenuSelection() {
+    if (!backgroundMenu) return;
+    backgroundMenu.querySelectorAll('button').forEach((button) => {
+        const selected = button.dataset.background === activeBackgroundId;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+}
+
+function buildBackgroundMenu() {
+    if (!backgroundMenu) return;
+    backgroundMenu.innerHTML = '';
+    Object.entries(backgrounds).forEach(([id, group]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.background = id;
+        button.dataset.i18n = group.titleKey;
+        button.textContent = t(group.titleKey, id);
+        button.addEventListener('click', () => {
+            setBackground(id);
+            hideBackgroundMenu();
+        });
+        backgroundMenu.appendChild(button);
+    });
+    updateBackgroundMenuSelection();
+}
+
+function hideBackgroundMenu() {
+    if (!backgroundMenu) return;
+    document.body.classList.remove('background-menu-open');
+}
+
+function toggleBackgroundMenu() {
+    if (!backgroundMenu) return;
+    const open = !document.body.classList.contains('background-menu-open');
+    if (!open) {
+        hideBackgroundMenu();
+        return;
+    }
+    buildBackgroundMenu();
+    document.body.classList.add('background-menu-open');
+}
+
+function setupBackgroundMenu() {
+    backgroundMenu = document.getElementById('background-menu');
+    document.addEventListener('pointerdown', (event) => {
+        if (!document.body.classList.contains('background-menu-open')) return;
+        const target = event.target instanceof Element ? event.target : null;
+        if (target && backgroundMenu.contains(target)) return;
+        if (target && target.closest('#background-config-icon')) return;
+        hideBackgroundMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') hideBackgroundMenu();
+    });
+    window.addEventListener('blur', hideBackgroundMenu);
+    window.addEventListener('resize', hideBackgroundMenu);
+}
 
 function isEditMode() {
     return document.body.classList.contains('edit-mode');
@@ -245,6 +371,7 @@ function setEditMode(enabled) {
         thanksText.blur();
         setActiveLayer(null);
         hideContextMenu();
+        hideBackgroundMenu();
     } else {
         if (!activeLayerKey) setActiveLayer('countdown');
     }
@@ -384,6 +511,7 @@ function setupDrag(layer) {
 function setupControls() {
     setupEditHandles();
     setupContextMenu();
+    setupBackgroundMenu();
     setupDrag(layers.countdown);
     setupDrag(layers.text);
     setEditMode(false);
@@ -411,15 +539,14 @@ function loadThanksText() {
 document.getElementById('thanks-text').addEventListener('input', updateThanksTextFromElement);
 
 function applyBackgroundState() {
-    const backgroundContainer = document.getElementById('background-container');
-    backgroundContainer.classList.toggle('hidden', getUrlParameter('disableImages') === 'true');
+    renderBackground(getBackgroundIdFromUrl());
 }
 
 // Call the functions to apply the initial configuration
-applyBackgroundState();
 applyLayerConfig(layers.countdown);
 applyLayerConfig(layers.text);
 setupControls();
+applyBackgroundState();
 if (typeof loadTranslations === 'function') {
     loadTranslations().then(applyLocalizedStrings);
 }

@@ -21,5 +21,8 @@
   "editMode": "Muokkaustila",
   "share": "Jaa",
   "resetPosition": "Palauta sijainti",
-  "resetRotation": "Palauta kierto"
+  "resetRotation": "Palauta kierto",
+  "background": "Tausta",
+  "backgroundDefault": "Oletus",
+  "backgroundNone": "Ei taustaa"
 }

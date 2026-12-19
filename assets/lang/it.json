@@ -21,5 +21,8 @@
   "editMode": "Modalità modifica",
   "share": "Condividi",
   "resetPosition": "Reimposta posizione",
-  "resetRotation": "Reimposta rotazione"
+  "resetRotation": "Reimposta rotazione",
+  "background": "Sfondo",
+  "backgroundDefault": "Predefinito",
+  "backgroundNone": "Nessuno sfondo"
 }

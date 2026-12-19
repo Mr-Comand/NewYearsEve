@@ -1,5 +1,6 @@
 const paramAliases = {
     disableImages: 'di',
+    background: 'bg',
     countdownTop: 'ct',
     countdownLeft: 'cl',
     countdownScale: 'cs',

@@ -29,5 +29,8 @@
   "editMode": "Режим редактирования",
   "share": "Поделиться",
   "resetPosition": "Сбросить позицию",
-  "resetRotation": "Сбросить поворот"
+  "resetRotation": "Сбросить поворот",
+  "background": "Фон",
+  "backgroundDefault": "По умолчанию",
+  "backgroundNone": "Без фона"
 }

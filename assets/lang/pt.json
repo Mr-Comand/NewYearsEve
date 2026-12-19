@@ -21,5 +21,8 @@
   "editMode": "Modo de edição",
   "share": "Compartilhar",
   "resetPosition": "Redefinir posição",
-  "resetRotation": "Redefinir rotação"
+  "resetRotation": "Redefinir rotação",
+  "background": "Fundo",
+  "backgroundDefault": "Padrão",
+  "backgroundNone": "Sem fundo"
 }

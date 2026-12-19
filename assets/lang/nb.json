@@ -21,5 +21,8 @@
   "editMode": "Redigermodus",
   "share": "Del",
   "resetPosition": "Tilbakestill posisjon",
-  "resetRotation": "Tilbakestill rotasjon"
+  "resetRotation": "Tilbakestill rotasjon",
+  "background": "Bakgrunn",
+  "backgroundDefault": "Standard",
+  "backgroundNone": "Ingen bakgrunn"
 }

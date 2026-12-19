@@ -17,5 +17,8 @@
   "editMode": "編集モード",
   "share": "共有",
   "resetPosition": "位置をリセット",
-  "resetRotation": "回転をリセット"
+  "resetRotation": "回転をリセット",
+  "background": "背景",
+  "backgroundDefault": "デフォルト",
+  "backgroundNone": "背景なし"
 }
