@@ -100,8 +100,9 @@ In Docker, mount your own config file so you can change the domains without rebu
 Share links are generated and decoded by [assets/js/shareCodec.js](assets/js/shareCodec.js), which is shared by [assets/js/compressUrl.js](assets/js/compressUrl.js) and [assets/js/decompress.js](assets/js/decompress.js). The codec is stateless: the same settings always produce the same payload, and nothing is stored server-side.
 
 * Short parameter names are used (`background` → `bg`, `thanksText` → `tt`, …), and numeric settings are written without trailing zeros (`42.50` → `42.5`).
-* The payload is UTF-8 text, raw-DEFLATE compressed only when that makes it shorter; the whole thing is base64url encoded.
-* The payload starts with a format version byte, so older share links (zlib-compressed JSON) still decode.
+* The payload is UTF-8 text, raw-DEFLATE compressed only when that makes it shorter.
+* The payload starts with a format version byte and is written with a custom base-79 alphabet of URL-fragment-safe characters (`A-Z a-z 0-9 - . _ ~ ! $ ' ( ) * + , ; : @ / ?`, excluding `%`, `#`, `&`, `=`), prefixed with `~`. This packs the payload denser than base64url, so links are shorter, and the characters survive a URL fragment without percent-encoding.
+* Older share links still decode: base64url payloads without the `~` prefix (format version 2) and the original zlib-compressed JSON links remain supported.
 
 # License
 This project is licensed under the MIT License. See the LICENSE file for details.

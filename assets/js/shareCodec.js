@@ -1,8 +1,10 @@
 // Shared codec for share links, used by the main page (compressUrl.js) and /s/ (decompress.js).
 //
-// Format v2 payload bytes: [0x02, flags, ...body]
+// Format v3 payload bytes: [0x03, flags, ...body]
 //   flags bit 0: body is raw DEFLATE of UTF-8 "alias=value&..." text (otherwise the body is plain text).
-// Legacy payloads are base64url(zlib DEFLATE of a JSON object) and are still decoded.
+// The payload is written with a custom base-79 alphabet of URL-fragment-safe characters
+// (every character below survives a URL fragment without percent-encoding), prefixed with "~".
+// Format v2 (base64url) and legacy (base64url of zlib DEFLATE of JSON) links are still decoded.
 // Encoding is stateless: the same settings always produce the same string.
 
 const SHARE_PARAM_ALIASES = {
@@ -28,8 +30,16 @@ const SHARE_ALIAS_TO_PARAM = Object.fromEntries(
 // old links never depend on defaults that may change later.
 const SHARE_NUMERIC_ALIASES = new Set(['ct', 'cl', 'cs', 'cr', 'xt', 'xl', 'xs', 'xr']);
 
-const SHARE_FORMAT_VERSION = 2;
+const SHARE_FORMAT_VERSION = 3;
+const SHARE_FORMAT_V2 = 2;
 const SHARE_FLAG_DEFLATE = 1;
+
+// Unreserved + sub-delims + gen-delims allowed in a fragment, minus "%", "#", "&", "="
+// (percent-encoding, fragment start, and key=value separators used on the main page).
+const SHARE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$'()*+,;:@/?";
+const SHARE_ALPHABET_BASE = BigInt(SHARE_ALPHABET.length);
+const SHARE_ALPHABET_MAP = new Map([...SHARE_ALPHABET].map((char, index) => [char, BigInt(index)]));
+const SHARE_CUSTOM_PREFIX = '~';
 
 function normalizeShareNumber(value) {
     if (!/^-?\d+(?:\.\d+)?$/.test(value)) return value;
@@ -48,6 +58,45 @@ function escapeShareValue(value) {
 
 function unescapeShareValue(value) {
     return value.replace(/%3D/gi, '=').replace(/%26/g, '&').replace(/%25/g, '%');
+}
+
+function bytesToCustomBase(bytes) {
+    if (bytes.length === 0) return '';
+    let zeroCount = 0;
+    while (zeroCount < bytes.length && bytes[zeroCount] === 0) zeroCount++;
+    let value = 0n;
+    for (let i = zeroCount; i < bytes.length; i++) {
+        value = (value << 8n) | BigInt(bytes[i]);
+    }
+    const digits = [];
+    while (value > 0n) {
+        digits.push(SHARE_ALPHABET[Number(value % SHARE_ALPHABET_BASE)]);
+        value /= SHARE_ALPHABET_BASE;
+    }
+    let result = SHARE_ALPHABET[0].repeat(zeroCount);
+    for (let i = digits.length - 1; i >= 0; i--) result += digits[i];
+    return result;
+}
+
+function customBaseToBytes(value) {
+    if (!value) return new Uint8Array(0);
+    let zeroCount = 0;
+    while (zeroCount < value.length && value[zeroCount] === SHARE_ALPHABET[0]) zeroCount++;
+    let number = 0n;
+    for (let i = zeroCount; i < value.length; i++) {
+        const digit = SHARE_ALPHABET_MAP.get(value[i]);
+        if (digit === undefined) throw new Error('Invalid share link character');
+        number = number * SHARE_ALPHABET_BASE + digit;
+    }
+    const bytes = [];
+    while (number > 0n) {
+        bytes.push(Number(number & 0xffn));
+        number >>= 8n;
+    }
+    bytes.reverse();
+    const result = new Uint8Array(zeroCount + bytes.length);
+    result.set(bytes, zeroCount);
+    return result;
 }
 
 function bytesToBase64Url(bytes) {
@@ -109,7 +158,7 @@ function encodeSharePayload(params) {
     payload[0] = SHARE_FORMAT_VERSION;
     payload[1] = flags;
     payload.set(body, 2);
-    return bytesToBase64Url(payload);
+    return SHARE_CUSTOM_PREFIX + bytesToCustomBase(payload);
 }
 
 function parseShareParams(text) {
@@ -126,12 +175,9 @@ function parseShareParams(text) {
     return params;
 }
 
-// Returns a URLSearchParams with full parameter names.
-function decodeSharePayload(encoded) {
-    const bytes = base64UrlToBytes(encoded);
+function decodeShareBody(bytes) {
     if (bytes.length === 0) throw new Error('Empty share payload');
-
-    if (bytes[0] === SHARE_FORMAT_VERSION) {
+    if (bytes[0] === SHARE_FORMAT_VERSION || bytes[0] === SHARE_FORMAT_V2) {
         if (bytes.length < 2) throw new Error('Truncated share payload');
         const flags = bytes[1];
         if (flags & ~SHARE_FLAG_DEFLATE) {
@@ -145,7 +191,6 @@ function decodeSharePayload(encoded) {
         }
         return parseShareParams(new TextDecoder().decode(textBytes));
     }
-
     // Legacy links: zlib DEFLATE of a JSON object keyed by parameter aliases.
     if (typeof pako === 'undefined') throw new Error('pako is required to decompress this link');
     const json = pako.inflate(bytes, { to: 'string' });
@@ -156,4 +201,13 @@ function decodeSharePayload(encoded) {
         params.set(SHARE_ALIAS_TO_PARAM[key] || key, String(value));
     }
     return params;
+}
+
+// Returns a URLSearchParams with full parameter names.
+function decodeSharePayload(encoded) {
+    const value = encoded.trim();
+    if (value.startsWith(SHARE_CUSTOM_PREFIX)) {
+        return decodeShareBody(customBaseToBytes(value.slice(SHARE_CUSTOM_PREFIX.length)));
+    }
+    return decodeShareBody(base64UrlToBytes(value));
 }
