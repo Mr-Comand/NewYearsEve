@@ -95,6 +95,14 @@ Shared links use the `/s/` page to decompress the settings stored in the URL has
 
 In Docker, mount your own config file so you can change the domains without rebuilding the image. The included `docker-compose.yml` does this and adds Traefik labels for both `fireworks.example.com` and `f.example.com`, including a `replacepathregex` middleware that maps `/s/` on the short domain to `/`. Remove that middleware (and its two labels) if `shortDomainUseS` is `true`.
 
+### Share Link Payload
+
+Share links are generated and decoded by [assets/js/shareCodec.js](assets/js/shareCodec.js), which is shared by [assets/js/compressUrl.js](assets/js/compressUrl.js) and [assets/js/decompress.js](assets/js/decompress.js). The codec is stateless: the same settings always produce the same payload, and nothing is stored server-side.
+
+* Short parameter names are used (`background` → `bg`, `thanksText` → `tt`, …), and numeric settings are written without trailing zeros (`42.50` → `42.5`).
+* The payload is UTF-8 text, raw-DEFLATE compressed only when that makes it shorter; the whole thing is base64url encoded.
+* The payload starts with a format version byte, so older share links (zlib-compressed JSON) still decode.
+
 # License
 This project is licensed under the MIT License. See the LICENSE file for details.
 

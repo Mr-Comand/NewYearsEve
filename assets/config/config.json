@@ -1,5 +1,5 @@
 {
-  "shortDomain": "f.example.com",
-  "mainDomain": "fireworks.example.com",
-  "shortDomainUseS": false
+  "shortDomain": "",
+  "mainDomain": "",
+  "shortDomainUseS": true
 }

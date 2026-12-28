@@ -1,39 +1,18 @@
-const paramAliases = {
-    disableImages: 'di',
-    background: 'bg',
-    countdownTop: 'ct',
-    countdownLeft: 'cl',
-    countdownScale: 'cs',
-    countdownRotate: 'cr',
-    textTop: 'xt',
-    textLeft: 'xl',
-    textScale: 'xs',
-    textRotate: 'xr',
-    thanksText: 'tt'
-};
-
-// Function to compress and encode URL parameters using base64url
-function compressUrl() {
-    // Settings come from the fragment; fall back to the query string for legacy links.
-    const urlParams = new URLSearchParams(window.location.search);
-    for (const [key, value] of new URLSearchParams(window.location.hash.slice(1)).entries()) {
-        urlParams.set(key, value);
-    }
+// Collects the current settings (fragment first, legacy query string as fallback)
+// and returns a compressed share payload (see shareCodec.js).
+function getCurrentShareParams() {
     const params = {};
-    for (const [key, value] of urlParams.entries()) {
-        if (value) { // Only include non-empty parameters
-            const alias = paramAliases[key] || key;
-            params[alias] = value;
-        }
+    for (const [key, value] of new URLSearchParams(window.location.search).entries()) {
+        if (value) params[key] = value;
     }
-    if (Object.keys(params).length === 0) {
-        return ''; // Return an empty string if there are no parameters
+    for (const [key, value] of new URLSearchParams(window.location.hash.slice(1)).entries()) {
+        if (value) params[key] = value;
     }
-    const jsonString = JSON.stringify(params);
-    const compressed = pako.deflate(jsonString);
-    const base64String = btoa(String.fromCharCode.apply(null, compressed))
-        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); // base64url encoding
-    return base64String;
+    return params;
+}
+
+function compressUrl() {
+    return encodeSharePayload(getCurrentShareParams());
 }
 
 function buildShortUrl(compressed, config) {
@@ -42,47 +21,66 @@ function buildShortUrl(compressed, config) {
         const path = config && config.shortDomainUseS === true ? '/s/' : '/';
         return `${shortBase}${path}#${compressed}`;
     }
-    return `${getMainBaseUrl(config)}/s/#${compressed}`;
+    const base = getMainBaseUrl(config);
+    return `${base ? `${base}/s/` : '/s/'}#${compressed}`;
 }
 
-// Function to decompress and decode URL parameters using base64url
-function decompressUrl(base64String) {
-    const binaryString = atob(base64String.replace(/-/g, '+').replace(/_/g, '/'));
-    const len = binaryString.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
+function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
     }
-    const decompressed = pako.inflate(bytes, { to: 'string' });
-    const params = JSON.parse(decompressed);
-    const urlParams = new URLSearchParams();
-    for (const [key, value] of Object.entries(params)) {
-        const originalKey = Object.keys(paramAliases).find(k => paramAliases[k] === key) || key;
-        urlParams.set(originalKey, value);
-    }
-    console.log('Decompressed URL parameters:', urlParams.toString());
-    window.location.href = `/#${urlParams}`;
+    return new Promise((resolve, reject) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        textarea.remove();
+        copied ? resolve() : reject(new Error('Copy command failed'));
+    });
+}
+
+function showShareMessage(message) {
+    const previous = document.getElementById('share-toast');
+    if (previous) previous.remove();
+    const toast = document.createElement('div');
+    toast.id = 'share-toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    toast.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);'
+        + 'padding:8px 16px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;'
+        + 'font-size:14px;z-index:9999;pointer-events:none;transition:opacity .3s;';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }, 2000);
 }
 
 // Event listener for the share icon
 const shareIcon = document.getElementById('share-icon');
 if (shareIcon) {
     shareIcon.addEventListener('click', async () => {
-        const compressedUrl = compressUrl();
-        const config = await loadSiteConfig();
-        const shareUrl = compressedUrl ? buildShortUrl(compressedUrl, config) : window.location.href;
+        const compressed = compressUrl();
+        const config = await loadSiteConfig().catch(() => ({}));
+        const shareUrl = compressed ? buildShortUrl(compressed, config) : window.location.href;
 
         if (navigator.share) {
             navigator.share({
                 title: 'New Year\'s Eve',
                 text: 'Check out this New Year\'s Eve countdown!',
                 url: shareUrl
-            }).catch((error) => console.error('Error sharing:', error));
-        } else {
-            // Fallback for browsers that do not support the Web Share API
-            navigator.clipboard.writeText(shareUrl).then(() => {
-                alert('URL copied to clipboard');
-            }).catch((error) => console.error('Error copying URL to clipboard:', error));
+            }).catch((error) => {
+                if (error && error.name === 'AbortError') return;
+                console.error('Error sharing:', error);
+            });
+            return;
         }
+        copyText(shareUrl).then(() => {
+            showShareMessage('URL copied to clipboard');
+        }).catch((error) => console.error('Error copying URL to clipboard:', error));
     });
 }
