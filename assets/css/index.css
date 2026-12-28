@@ -25,6 +25,27 @@
     z-index: 1000;
 }
 
+/* Keep text on one line until it hits the viewport edge, then wrap it. */
+#countdown,
+#thanks-text {
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (max-width: 600px) {
+    #countdown {
+        font-size: 20px;
+    }
+
+    #thanks-text {
+        font-size: 16px;
+    }
+}
+
 #firework-container {
     position: relative;
     width: 100vw;

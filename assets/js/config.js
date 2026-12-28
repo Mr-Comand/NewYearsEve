@@ -304,10 +304,35 @@ function isEditMode() {
     return document.body.classList.contains('edit-mode');
 }
 
+// Keep a layer inside the viewport without changing the saved position,
+// so the layout adapts to the screen size instead of drifting.
+function getVisibleLayerPosition(layer, element) {
+    const position = { top: layer.state.top, left: layer.state.left };
+    const width = element.offsetWidth * layer.state.scale;
+    const height = element.offsetHeight * layer.state.scale;
+    if (!width || !height) return position;
+    const angle = (layer.state.rotate * Math.PI) / 180;
+    const cos = Math.abs(Math.cos(angle));
+    const sin = Math.abs(Math.sin(angle));
+    const halfWidth = (width * cos + height * sin) / 2;
+    const halfHeight = (width * sin + height * cos) / 2;
+    const margin = 8;
+    const clamp = (center, half, viewportSize) => {
+        if (half * 2 >= viewportSize) return 50;
+        const min = ((half + margin) / viewportSize) * 100;
+        const max = 100 - min;
+        return Math.min(max, Math.max(min, center));
+    };
+    position.left = clamp(layer.state.left, halfWidth, window.innerWidth);
+    position.top = clamp(layer.state.top, halfHeight, window.innerHeight);
+    return position;
+}
+
 function renderLayer(layer) {
     const element = document.getElementById(layer.id);
-    element.style.top = `${layer.state.top}%`;
-    element.style.left = `${layer.state.left}%`;
+    const position = getVisibleLayerPosition(layer, element);
+    element.style.top = `${position.top}%`;
+    element.style.left = `${position.left}%`;
     element.style.transform =
         `translate(-50%, -50%) scale(${layer.state.scale}) rotate(${layer.state.rotate}deg)`;
     updateEditHandles();
@@ -634,6 +659,9 @@ function setupControls() {
     setupBackgroundMenu();
     setupDrag(layers.countdown);
     setupDrag(layers.text);
+    window.addEventListener('resize', () => {
+        Object.values(layers).forEach(renderLayer);
+    });
     setEditMode(false);
 }
 
@@ -652,7 +680,9 @@ function updateThanksTextFromElement() {
 // Load custom thanks text from URL
 function loadThanksText() {
     const thanksText = getUrlParameter('thanksText') || '';
-    document.getElementById('thanks-text').innerText = thanksText;
+    const element = document.getElementById('thanks-text');
+    element.innerText = thanksText;
+    renderLayer(layers.text);
 }
 
 // Event listener for live updating the custom thanks text
@@ -671,3 +701,15 @@ if (typeof loadTranslations === 'function') {
     loadTranslations().then(applyLocalizedStrings);
 }
 loadThanksText();
+
+// Text and countdown content can change (translation, countdown tick); keep layers inside the viewport.
+const layerContentObserver = new MutationObserver(() => {
+    Object.values(layers).forEach(renderLayer);
+});
+Object.values(layers).forEach((layer) => {
+    layerContentObserver.observe(document.getElementById(layer.id), {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+});
