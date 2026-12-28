@@ -29,5 +29,8 @@
   "editMode": "Režim úprav",
   "share": "Sdílet",
   "resetPosition": "Obnovit pozici",
-  "resetRotation": "Obnovit otočení"
+  "resetRotation": "Obnovit otočení",
+  "background": "Pozadí",
+  "backgroundDefault": "Výchozí",
+  "backgroundNone": "Žádné pozadí"
 }

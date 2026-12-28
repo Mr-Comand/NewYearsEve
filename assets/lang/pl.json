@@ -29,5 +29,8 @@
   "editMode": "Tryb edycji",
   "share": "Udostępnij",
   "resetPosition": "Resetuj pozycję",
-  "resetRotation": "Resetuj obrót"
+  "resetRotation": "Resetuj obrót",
+  "background": "Tło",
+  "backgroundDefault": "Domyślne",
+  "backgroundNone": "Brak tła"
 }

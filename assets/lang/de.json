@@ -21,5 +21,8 @@
   "editMode": "Bearbeitungsmodus",
   "share": "Teilen",
   "resetPosition": "Position zurücksetzen",
-  "resetRotation": "Drehung zurücksetzen"
+  "resetRotation": "Drehung zurücksetzen",
+  "background": "Hintergrund",
+  "backgroundDefault": "Standard",
+  "backgroundNone": "Kein Hintergrund"
 }

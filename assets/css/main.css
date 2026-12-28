@@ -198,24 +198,8 @@ img.background {
     overflow: hidden;
     width: 100vw;
     object-fit: cover;
-}
-
-.back {
+    /* Scenes may have any number of layers; z-index is set per layer in config.json. */
     z-index: 0;
-}
-
-.hill {
-    z-index: 5;
-
-}
-
-.midd {
-    z-index: 5;
-    ;
-}
-
-.for {
-    z-index: 15;
 }
 
 @font-face {

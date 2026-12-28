@@ -1,0 +1,7 @@
+{
+  "titleKey": "backgroundDefault",
+  "layers": [
+    { "file": "0.png" },
+    { "file": "1.png" }
+  ]
+}

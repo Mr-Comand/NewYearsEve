@@ -17,5 +17,8 @@
   "editMode": "편집 모드",
   "share": "공유",
   "resetPosition": "위치 재설정",
-  "resetRotation": "회전 재설정"
+  "resetRotation": "회전 재설정",
+  "background": "배경",
+  "backgroundDefault": "기본",
+  "backgroundNone": "배경 없음"
 }

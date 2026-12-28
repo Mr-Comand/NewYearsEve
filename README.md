@@ -6,7 +6,7 @@ This project is a web application that displays a countdown to New Year's Eve wi
 
 - Countdown to New Year's Eve
 - Fireworks display
-- Configurable background images
+- Selectable background scenes, including no background at all
 - Configurable countdown position, scale, and rotation
 
 ## Getting Started
@@ -48,11 +48,35 @@ The Docker image for this project is available on GitHub Container Registry:
 # Configuration
 The application includes a configuration menu that allows you to:
 
-* Hide background images
+* Choose a background scene, or turn the background off entirely
 * Adjust the countdown position
 * Scale the countdown
 * Rotate the countdown
 
+## Backgrounds
+Every background scene lives in its own folder under `assets/images/<id>/`, for example `assets/images/default/`. A scene may have any number of layers, numbered from `0` (background) to the maximum (frontmost). The layer files are listed in a `config.json` inside the scene folder:
+
+```json
+{
+  "titles": {
+    "en": "Old",
+    "de": "Alt"
+  },
+  "layers": [
+    { "file": "0.png" },
+    { "file": "1.png" },
+    { "file": "2.png" }
+  ]
+}
+```
+
+* `titles` maps a language code to the scene name shown in the background menu. The active browser language is used, falling back to the base language and then `en`. Use `title` for a single name shared by all languages. The built-in default scene uses `titleKey` (`backgroundDefault`) from `assets/lang/*.json`, as does the "No Background" option (`backgroundNone`); these are the only background strings kept in the translation files.
+* `layers` are drawn in order, from back to front. By default, layer `0` gets `z-index: 0`, middle layers get `z-index: 5` (behind the fireworks), and the last layer gets `z-index: 15` (in front of the fireworks). Add an optional `"z"` to a layer entry to override its `z-index`.
+
+To add a scene, create the folder with its numbered layer images and a `config.json` listing its titles, then add its folder name to `backgroundSceneIds` in [assets/js/config.js](assets/js/config.js). The selected scene is stored in the `background` URL parameter (`default` is omitted, `none` disables the background).
+
 
 # License
 This project is licensed under the MIT License. See the LICENSE file for details.
+
+Note: The images in `assets/images/` are owned by Mr_Comand and are not covered by the MIT License. If you want to host this project on your own, you may not use the provided images — if you want to use them, please ask for permission by opening a GitHub issue. See `assets/images/LICENSE.md` for details.

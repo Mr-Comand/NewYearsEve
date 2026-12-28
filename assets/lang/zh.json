@@ -17,5 +17,8 @@
   "editMode": "编辑模式",
   "share": "分享",
   "resetPosition": "重置位置",
-  "resetRotation": "重置旋转"
+  "resetRotation": "重置旋转",
+  "background": "背景",
+  "backgroundDefault": "默认",
+  "backgroundNone": "无背景"
 }

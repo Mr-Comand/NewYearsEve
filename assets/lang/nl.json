@@ -21,5 +21,8 @@
   "editMode": "Bewerkingsmodus",
   "share": "Delen",
   "resetPosition": "Positie resetten",
-  "resetRotation": "Rotatie resetten"
+  "resetRotation": "Rotatie resetten",
+  "background": "Achtergrond",
+  "backgroundDefault": "Standaard",
+  "backgroundNone": "Geen achtergrond"
 }

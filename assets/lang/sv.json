@@ -21,5 +21,8 @@
   "editMode": "Redigeringsläge",
   "share": "Dela",
   "resetPosition": "Återställ position",
-  "resetRotation": "Återställ rotation"
+  "resetRotation": "Återställ rotation",
+  "background": "Bakgrund",
+  "backgroundDefault": "Standard",
+  "backgroundNone": "Ingen bakgrund"
 }

@@ -17,5 +17,8 @@
   "editMode": "Düzenleme modu",
   "share": "Paylaş",
   "resetPosition": "Konumu sıfırla",
-  "resetRotation": "Dönüşü sıfırla"
+  "resetRotation": "Dönüşü sıfırla",
+  "background": "Arka plan",
+  "backgroundDefault": "Varsayılan",
+  "backgroundNone": "Arka plan yok"
 }

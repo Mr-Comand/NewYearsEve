@@ -21,5 +21,8 @@
   "editMode": "Edit Mode",
   "share": "Share",
   "resetPosition": "Reset Position",
-  "resetRotation": "Reset Rotation"
+  "resetRotation": "Reset Rotation",
+  "background": "Background",
+  "backgroundDefault": "Default",
+  "backgroundNone": "No Background"
 }
