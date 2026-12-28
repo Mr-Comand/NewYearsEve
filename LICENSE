@@ -1,6 +1,12 @@
 MIT License
 
-Copyright (c) 2024 Mr_Comand
+Copyright (c) 2026 Mr_Comand
+
+This license applies to the source code and documentation of this project.
+It does NOT apply to the images located in the `assets/images/` directory
+(including all files in its subdirectories). Those images are not licensed
+under the MIT License and remain the exclusive property of Mr_Comand.
+See `assets/images/LICENSE.md` for details.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
