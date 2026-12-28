@@ -68,3 +68,5 @@ To add a scene, create the folder with any of those files and register it in the
 
 # License
 This project is licensed under the MIT License. See the LICENSE file for details.
+
+Note: The images in `assets/images/` are owned by Mr_Comand and are not covered by the MIT License. If you want to host this project on your own, you may not use the provided images — if you want to use them, please ask for permission by opening a GitHub issue. See `assets/images/LICENSE.md` for details.

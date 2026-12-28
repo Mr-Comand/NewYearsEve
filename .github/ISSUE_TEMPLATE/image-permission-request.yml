@@ -1,0 +1,76 @@
+name: Image Permission Request
+description: Ask for permission to use the images in this repository outside of the project.
+title: "[Image Permission] "
+labels:
+  - image-permission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The images in `assets/images/` are owned by Mr_Comand and are not covered by the MIT License.
+        You may not host this project yourself with the provided images, or reuse them elsewhere,
+        without permission. Use this form to request permission.
+
+  - type: input
+    id: name
+    attributes:
+      label: Name / organization
+      description: Who is requesting permission?
+      placeholder: Your name or organization
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Website / project link
+      description: Where do you plan to use or host the images?
+      placeholder: https://example.com
+    validations:
+      required: false
+
+  - type: dropdown
+    id: usage
+    attributes:
+      label: Intended use
+      options:
+        - Hosting this project myself (unchanged images)
+        - Hosting a modified version of this project
+        - Reusing the images in another project
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Usage scope
+      description: How will the images be used / distributed?
+      options:
+        - Commercial
+        - Non-commercial
+        - Online for friends and family
+        - Only local
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which images (please list paths if possible) and how will they be used?
+      placeholder: |
+        Images: assets/images/default/*, ...
+        Usage: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand the images are owned by Mr_Comand and are not covered by the MIT License.
+          required: true
+        - label: I will wait for explicit written permission before using the images.
+          required: true
