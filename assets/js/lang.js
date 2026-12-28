@@ -25,6 +25,11 @@ function getLocaleCandidates() {
 let translationsPromise = null;
 let activeTranslations = null;
 let activePluralRules = null;
+let activeLocale = LANG_FALLBACK_LOCALE;
+
+function getActiveLocale() {
+    return activeLocale;
+}
 
 function loadTranslations() {
     if (!translationsPromise) {
@@ -36,6 +41,7 @@ function loadTranslations() {
                     const translations = await response.json();
                     if (translations && typeof translations === 'object') {
                         activeTranslations = translations;
+                        activeLocale = locale;
                         try {
                             activePluralRules = new Intl.PluralRules(locale);
                         } catch (error) {

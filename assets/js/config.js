@@ -16,30 +16,101 @@ function setUrlParameter(name, value) {
     window.history.replaceState({}, '', query ? `${window.location.pathname}?${query}` : window.location.pathname);
 }
 
-// Layer stacks are drawn in this order; a background may provide any subset.
-const backgroundLayerClasses = {
-    back: 'back',
-    hill: 'hill',
-    midd: 'midd',
-    for: 'for'
-};
-
-// Each entry is a folder under assets/images/ holding its own layer files.
-const backgrounds = {
-    default: {
-        titleKey: 'backgroundDefault',
-        layers: {
-            back: 'Background.png',
-            hill: 'Hill.png',
-            midd: 'Middleground.png',
-            for: 'Foreground.png'
-        }
-    },
-    none: { titleKey: 'backgroundNone', layers: null }
-};
+// Scene folders under assets/images/ are listed in assets/images/config.json.
+// Each scene folder has a config.json describing its title and its layer files,
+// ordered from back (0) to front (max).
+const BACKGROUNDS_CONFIG_PATH = 'assets/images/config.json';
 
 const DEFAULT_BACKGROUND_ID = 'default';
 const NO_BACKGROUND_ID = 'none';
+
+// Middle layers stay behind the fireworks; the frontmost layer is drawn on top.
+const BACKGROUND_MIDDLE_MAX_Z_INDEX = 5;
+const BACKGROUND_FOREGROUND_Z_INDEX = 15;
+
+const backgroundConfigPromises = {};
+let backgroundSceneIdsPromise = null;
+
+function loadBackgroundSceneIds() {
+    if (!backgroundSceneIdsPromise) {
+        backgroundSceneIdsPromise = (async () => {
+            try {
+                const response = await fetch(BACKGROUNDS_CONFIG_PATH);
+                if (!response.ok) {
+                    throw new Error(`Failed to load ${BACKGROUNDS_CONFIG_PATH} (${response.status})`);
+                }
+                const data = await response.json();
+                const ids = Array.isArray(data.backgrounds)
+                    ? data.backgrounds.filter((id) => (
+                        typeof id === 'string' && id && id !== NO_BACKGROUND_ID
+                    ))
+                    : [];
+                const unique = [...new Set(ids)];
+                if (unique.length) return unique;
+            } catch (error) {
+                console.error('Failed to load background list:', error);
+            }
+            return [DEFAULT_BACKGROUND_ID];
+        })();
+    }
+    return backgroundSceneIdsPromise;
+}
+
+function loadBackgroundConfig(id) {
+    if (!backgroundConfigPromises[id]) {
+        backgroundConfigPromises[id] = (async () => {
+            const response = await fetch(`assets/images/${id}/config.json`);
+            if (!response.ok) {
+                throw new Error(`Failed to load assets/images/${id}/config.json (${response.status})`);
+            }
+            const data = await response.json();
+            const layers = Array.isArray(data.layers)
+                ? data.layers.map((layer) => {
+                    if (typeof layer === 'string') return { file: layer };
+                    if (!layer || typeof layer.file !== 'string') return null;
+                    const z = Number(layer.z);
+                    const hasZ = layer.z !== undefined && layer.z !== null && Number.isFinite(z);
+                    return hasZ ? { file: layer.file, z } : { file: layer.file };
+                }).filter(Boolean)
+                : [];
+            const titles = {};
+            if (data.titles && typeof data.titles === 'object') {
+                for (const [locale, title] of Object.entries(data.titles)) {
+                    if (typeof title === 'string' && title) {
+                        titles[locale.toLowerCase()] = title;
+                    }
+                }
+            }
+            return {
+                titleKey: typeof data.titleKey === 'string' ? data.titleKey : '',
+                title: typeof data.title === 'string' ? data.title : '',
+                titles,
+                layers
+            };
+        })();
+    }
+    return backgroundConfigPromises[id];
+}
+
+function getBackgroundTitle(id, config) {
+    if (!config) return id;
+    const locale = (typeof getActiveLocale === 'function' ? getActiveLocale() : '').toLowerCase();
+    const candidates = [locale, locale.split('-')[0], 'en'];
+    for (const candidate of candidates) {
+        if (candidate && config.titles && config.titles[candidate]) {
+            return config.titles[candidate];
+        }
+    }
+    if (config.title) return config.title;
+    if (config.titleKey) return t(config.titleKey, id);
+    return id;
+}
+
+function getLayerZIndex(layer, index, count) {
+    if (Number.isFinite(layer.z)) return layer.z;
+    if (count > 1 && index === count - 1) return BACKGROUND_FOREGROUND_Z_INDEX;
+    return Math.min(index, BACKGROUND_MIDDLE_MAX_Z_INDEX);
+}
 
 const countdownState = {
     top: 50,
@@ -77,32 +148,55 @@ let contextLayer = null;
 let backgroundMenu = null;
 let activeBackgroundId = DEFAULT_BACKGROUND_ID;
 
-function getBackgroundIdFromUrl() {
+async function getBackgroundIdFromUrl() {
     const value = getUrlParameter('background');
     if (value === NO_BACKGROUND_ID) return NO_BACKGROUND_ID;
-    if (value && backgrounds[value]) return value;
+    const sceneIds = await loadBackgroundSceneIds();
+    if (value && sceneIds.includes(value)) return value;
     // Legacy links used disableImages=true.
     if (getUrlParameter('disableImages') === 'true') return NO_BACKGROUND_ID;
-    return DEFAULT_BACKGROUND_ID;
+    return sceneIds.includes(DEFAULT_BACKGROUND_ID) ? DEFAULT_BACKGROUND_ID : sceneIds[0];
 }
 
-function renderBackground(id) {
+let backgroundRenderToken = 0;
+
+async function renderBackground(id) {
     const container = document.getElementById('background-container');
-    if (!backgrounds[id]) id = DEFAULT_BACKGROUND_ID;
-    const group = backgrounds[id];
-    const layers = group.layers || {};
-    container.innerHTML = '';
-    for (const [key, className] of Object.entries(backgroundLayerClasses)) {
-        const file = layers[key];
-        if (!file) continue;
-        const image = document.createElement('img');
-        image.src = `assets/images/${id}/${file}`;
-        image.setAttribute('height', '100%');
-        image.className = `${className} background`;
-        container.appendChild(image);
+    const token = ++backgroundRenderToken;
+    const sceneIds = await loadBackgroundSceneIds();
+    if (token !== backgroundRenderToken) return;
+    if (id !== NO_BACKGROUND_ID && !sceneIds.includes(id)) {
+        id = sceneIds.includes(DEFAULT_BACKGROUND_ID) ? DEFAULT_BACKGROUND_ID : sceneIds[0];
     }
-    container.classList.toggle('hidden', Object.values(layers).length === 0);
     activeBackgroundId = id;
+    if (id === NO_BACKGROUND_ID) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+    }
+    let config;
+    try {
+        config = await loadBackgroundConfig(id);
+    } catch (error) {
+        console.error(`Failed to load background "${id}":`, error);
+        if (token !== backgroundRenderToken) return;
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        activeBackgroundId = NO_BACKGROUND_ID;
+        return;
+    }
+    if (token !== backgroundRenderToken) return;
+    container.innerHTML = '';
+    config.layers.forEach((layer, index) => {
+        const image = document.createElement('img');
+        image.src = `assets/images/${id}/${layer.file}`;
+        image.alt = '';
+        image.setAttribute('height', '100%');
+        image.className = 'background';
+        image.style.zIndex = String(getLayerZIndex(layer, index, config.layers.length));
+        container.appendChild(image);
+    });
+    container.classList.toggle('hidden', config.layers.length === 0);
 }
 
 function saveBackground(id) {
@@ -117,8 +211,11 @@ function saveBackground(id) {
     setUrlParameter('background', value);
 }
 
-function setBackground(id) {
-    if (!backgrounds[id]) return;
+async function setBackground(id) {
+    if (id !== NO_BACKGROUND_ID) {
+        const sceneIds = await loadBackgroundSceneIds();
+        if (!sceneIds.includes(id)) return;
+    }
     renderBackground(id);
     saveBackground(id);
     updateBackgroundMenuSelection();
@@ -133,21 +230,41 @@ function updateBackgroundMenuSelection() {
     });
 }
 
-function buildBackgroundMenu() {
+let backgroundMenuToken = 0;
+
+async function buildBackgroundMenu() {
     if (!backgroundMenu) return;
-    backgroundMenu.innerHTML = '';
-    Object.entries(backgrounds).forEach(([id, group]) => {
+    const token = ++backgroundMenuToken;
+    const menu = backgroundMenu;
+    menu.innerHTML = '';
+    const sceneIds = await loadBackgroundSceneIds();
+    if (token !== backgroundMenuToken) return;
+    const configs = await Promise.all(
+        sceneIds.map((id) => loadBackgroundConfig(id).catch(() => null))
+    );
+    if (token !== backgroundMenuToken) return;
+    sceneIds.forEach((id, index) => {
+        const config = configs[index];
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.background = id;
-        button.dataset.i18n = group.titleKey;
-        button.textContent = t(group.titleKey, id);
+        button.textContent = getBackgroundTitle(id, config);
         button.addEventListener('click', () => {
             setBackground(id);
             hideBackgroundMenu();
         });
-        backgroundMenu.appendChild(button);
+        menu.appendChild(button);
     });
+    const noneButton = document.createElement('button');
+    noneButton.type = 'button';
+    noneButton.dataset.background = NO_BACKGROUND_ID;
+    noneButton.dataset.i18n = 'backgroundNone';
+    noneButton.textContent = t('backgroundNone', 'No Background');
+    noneButton.addEventListener('click', () => {
+        setBackground(NO_BACKGROUND_ID);
+        hideBackgroundMenu();
+    });
+    menu.appendChild(noneButton);
     updateBackgroundMenuSelection();
 }
 
@@ -382,6 +499,9 @@ function applyLocalizedStrings() {
     applyTranslations();
     const placeholder = t('editTextPlaceholder');
     document.documentElement.style.setProperty('--edit-text-placeholder', `'${placeholder.replace(/'/g, "\\'")}'`);
+    if (backgroundMenu && document.body.classList.contains('background-menu-open')) {
+        buildBackgroundMenu();
+    }
 }
 
 function toggleEditMode() {
@@ -538,8 +658,8 @@ function loadThanksText() {
 // Event listener for live updating the custom thanks text
 document.getElementById('thanks-text').addEventListener('input', updateThanksTextFromElement);
 
-function applyBackgroundState() {
-    renderBackground(getBackgroundIdFromUrl());
+async function applyBackgroundState() {
+    renderBackground(await getBackgroundIdFromUrl());
 }
 
 // Call the functions to apply the initial configuration

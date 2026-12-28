@@ -1,0 +1,36 @@
+{
+  "titles": {
+    "cs": "Starý",
+    "da": "Gammel",
+    "de": "Alt",
+    "en": "Old",
+    "es": "Antiguo",
+    "fi": "Vanha",
+    "fr": "Ancien",
+    "it": "Vecchio",
+    "ja": "旧",
+    "ko": "이전",
+    "nb": "Gammel",
+    "nl": "Oud",
+    "pl": "Stary",
+    "pt": "Antigo",
+    "ru": "Старый",
+    "sv": "Gammal",
+    "tr": "Eski",
+    "zh": "旧"
+  },
+  "layers": [
+    {
+      "file": "0.png"
+    },
+    {
+      "file": "1.png"
+    },
+    {
+      "file": "2.png"
+    },
+    {
+      "file": "3.png"
+    }
+  ]
+}

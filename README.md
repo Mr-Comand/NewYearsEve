@@ -54,16 +54,26 @@ The application includes a configuration menu that allows you to:
 * Rotate the countdown
 
 ## Backgrounds
-Every background scene lives in its own folder under `assets/images/<id>/`, for example `assets/images/default/`. A scene may contain any subset of these layers:
+Every background scene lives in its own folder under `assets/images/<id>/`, for example `assets/images/default/`. A scene may have any number of layers, numbered from `0` (background) to the maximum (frontmost). The layer files are listed in a `config.json` inside the scene folder:
 
-| Layer | File | z-index |
-| --- | --- | --- |
-| Back | `Background.png` | 0 |
-| Hill | `Hill.png` | 5 |
-| Middles | `Middleground.png` | 5 |
-| Foreground | `Foreground.png` | 15 |
+```json
+{
+  "titles": {
+    "en": "Old",
+    "de": "Alt"
+  },
+  "layers": [
+    { "file": "0.png" },
+    { "file": "1.png" },
+    { "file": "2.png" }
+  ]
+}
+```
 
-To add a scene, create the folder with any of those files and register it in the `backgrounds` object in [assets/js/config.js](assets/js/config.js), adding a translation key for its title. The selected scene is stored in the `background` URL parameter (`default` is omitted, `none` disables the background).
+* `titles` maps a language code to the scene name shown in the background menu. The active browser language is used, falling back to the base language and then `en`. Use `title` for a single name shared by all languages. The built-in default scene uses `titleKey` (`backgroundDefault`) from `assets/lang/*.json`, as does the "No Background" option (`backgroundNone`); these are the only background strings kept in the translation files.
+* `layers` are drawn in order, from back to front. By default, layer `0` gets `z-index: 0`, middle layers get `z-index: 5` (behind the fireworks), and the last layer gets `z-index: 15` (in front of the fireworks). Add an optional `"z"` to a layer entry to override its `z-index`.
+
+To add a scene, create the folder with its numbered layer images and a `config.json` listing its titles, then add its folder name to `backgroundSceneIds` in [assets/js/config.js](assets/js/config.js). The selected scene is stored in the `background` URL parameter (`default` is omitted, `none` disables the background).
 
 
 # License
