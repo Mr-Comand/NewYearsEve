@@ -76,6 +76,25 @@ Every background scene lives in its own folder under `assets/images/<id>/`, for 
 To add a scene, create the folder with its numbered layer images and a `config.json` listing its titles, then add its folder name to `backgroundSceneIds` in [assets/js/config.js](assets/js/config.js). The selected scene is stored in the `background` URL parameter (`default` is omitted, `none` disables the background).
 
 
+## Custom Domains (Share Links)
+Shared links use the `/s/` page to decompress the settings stored in the URL hash. The domains used for sharing are configured in `assets/config/config.json`:
+
+```json
+{
+  "shortDomain": "f.example.com",
+  "mainDomain": "fireworks.example.com",
+  "shortDomainUseS": false
+}
+```
+
+* `mainDomain` is the site users are redirected to after a shared link is decompressed.
+* `shortDomain` is the domain placed in shared links (`https://f.example.com/#...` by default).
+* `shortDomainUseS` controls whether `/s/` is used on the short domain:
+  * `false` (default): shared links are `https://f.example.com/#...`; `/s/` on the short domain is rewritten to the root by the reverse proxy (or redirected to the main domain if accessed directly).
+  * `true`: shared links are `https://f.example.com/s/#...` and handled on the short domain.
+
+In Docker, mount your own config file so you can change the domains without rebuilding the image. The included `docker-compose.yml` does this and adds Traefik labels for both `fireworks.example.com` and `f.example.com`, including a `replacepathregex` middleware that maps `/s/` on the short domain to `/`. Remove that middleware (and its two labels) if `shortDomainUseS` is `true`.
+
 # License
 This project is licensed under the MIT License. See the LICENSE file for details.
 

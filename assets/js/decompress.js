@@ -27,13 +27,20 @@ function decompressUrl(base64String) {
         urlParams.set(originalKey, value);
     }
     console.log('Decompressed URL parameters:', urlParams.toString());
-    window.location.href = `/?${urlParams}`;
+    return urlParams;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+async function redirectToMainSite(urlParams) {
+    const config = await loadSiteConfig().catch(() => ({}));
+    const baseUrl = getMainBaseUrl(config);
+    const destination = `${baseUrl}/?${urlParams}`;
+    window.location.href = destination;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
     const compressedParam = window.location.hash.slice(1);
     if (compressedParam) {
-        decompressUrl(compressedParam);
+        redirectToMainSite(decompressUrl(compressedParam));
     } else {
         document.body.innerHTML = '<p>No compressed URL parameter found.</p>';
     }

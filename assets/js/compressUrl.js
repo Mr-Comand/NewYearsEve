@@ -32,6 +32,15 @@ function compressUrl() {
     return base64String;
 }
 
+function buildShortUrl(compressed, config) {
+    const shortBase = normalizeDomain(config && config.shortDomain);
+    if (shortBase) {
+        const path = config && config.shortDomainUseS === true ? '/s/' : '/';
+        return `${shortBase}${path}#${compressed}`;
+    }
+    return `${getMainBaseUrl(config)}/s/#${compressed}`;
+}
+
 // Function to decompress and decode URL parameters using base64url
 function decompressUrl(base64String) {
     const binaryString = atob(base64String.replace(/-/g, '+').replace(/_/g, '/'));
@@ -54,9 +63,10 @@ function decompressUrl(base64String) {
 // Event listener for the share icon
 const shareIcon = document.getElementById('share-icon');
 if (shareIcon) {
-    shareIcon.addEventListener('click', () => {
+    shareIcon.addEventListener('click', async () => {
         const compressedUrl = compressUrl();
-        const shareUrl = compressedUrl ? `${window.location.origin}/s/#${compressedUrl}` : window.location.href;
+        const config = await loadSiteConfig();
+        const shareUrl = compressedUrl ? buildShortUrl(compressedUrl, config) : window.location.href;
 
         if (navigator.share) {
             navigator.share({
