@@ -14,7 +14,11 @@ const paramAliases = {
 
 // Function to compress and encode URL parameters using base64url
 function compressUrl() {
+    // Settings come from the fragment; fall back to the query string for legacy links.
     const urlParams = new URLSearchParams(window.location.search);
+    for (const [key, value] of new URLSearchParams(window.location.hash.slice(1)).entries()) {
+        urlParams.set(key, value);
+    }
     const params = {};
     for (const [key, value] of urlParams.entries()) {
         if (value) { // Only include non-empty parameters
@@ -57,7 +61,7 @@ function decompressUrl(base64String) {
         urlParams.set(originalKey, value);
     }
     console.log('Decompressed URL parameters:', urlParams.toString());
-    window.location.href = `/?${urlParams}`;
+    window.location.href = `/#${urlParams}`;
 }
 
 // Event listener for the share icon

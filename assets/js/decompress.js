@@ -33,15 +33,27 @@ function decompressUrl(base64String) {
 async function redirectToMainSite(urlParams) {
     const config = await loadSiteConfig().catch(() => ({}));
     const baseUrl = getMainBaseUrl(config);
-    const destination = `${baseUrl}/?${urlParams}`;
+    const fragment = typeof urlParams === 'string' ? urlParams : urlParams.toString();
+    const destination = `${baseUrl}/#${fragment}`;
     window.location.href = destination;
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const compressedParam = window.location.hash.slice(1);
-    if (compressedParam) {
-        redirectToMainSite(decompressUrl(compressedParam));
-    } else {
+    const fragment = window.location.hash.slice(1);
+    if (!fragment) {
         document.body.innerHTML = '<p>No compressed URL parameter found.</p>';
+        return;
+    }
+    if (fragment.includes('=')) {
+        // Settings were already passed in plain form (for example #thanksText=Hello);
+        // hand them over to the main page unchanged.
+        redirectToMainSite(fragment);
+        return;
+    }
+    try {
+        redirectToMainSite(decompressUrl(fragment));
+    } catch (error) {
+        console.error('Failed to decompress URL parameter:', error);
+        document.body.innerHTML = '<p>Invalid compressed URL parameter.</p>';
     }
 });

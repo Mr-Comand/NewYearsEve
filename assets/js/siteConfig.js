@@ -1,6 +1,13 @@
 // Site-wide settings loaded from assets/config/config.json.
 // Mount your own config.json at /assets/config/config.json in Docker.
-const SITE_CONFIG_PATH = 'assets/config/config.json';
+// Resolved against this script so it also works from subpages such as /s/.
+const SITE_CONFIG_PATH = (() => {
+    const script = document.currentScript;
+    if (script && script.src) {
+        return new URL('../config/config.json', script.src).href;
+    }
+    return '/assets/config/config.json';
+})();
 
 const DEFAULT_SITE_CONFIG = {
     // Domain used to build shared short links (for example https://f.example.com/#...).
@@ -104,8 +111,25 @@ async function redirectFromShortDomain() {
     const mainOrigin = getOrigin(mainBase);
     if (getHost(mainOrigin) === window.location.host) return false;
 
-    const path = isRootPage(pathname) && hash ? '/s/' : pathname;
-    window.location.replace(`${mainOrigin}${path}${window.location.search}${hash}`);
+    const search = window.location.search.replace(/^\?/, '');
+    const hashValue = hash.replace(/^#/, '');
+    // Compressed share payloads are base64url and never contain "=";
+    // plain settings in the fragment look like "key=value&...".
+    const isSharePayload = Boolean(hashValue) && !hashValue.includes('=');
+
+    let path = pathname;
+    let fragment = '';
+    if (isSharePayload && isRootPage(pathname)) {
+        path = '/s/';
+        fragment = hashValue;
+    } else if (hashValue) {
+        fragment = hashValue;
+    } else if (search) {
+        // Legacy query string settings move into the fragment on the main domain.
+        fragment = search;
+    }
+
+    window.location.replace(`${mainOrigin}${path}${fragment ? `#${fragment}` : ''}`);
     return true;
 }
 

@@ -1,19 +1,32 @@
-// Function to get URL parameter
-function getUrlParameter(name) {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get(name);
+// Settings live in the URL fragment (#key=value&...) so they are never sent to the server.
+// Legacy links stored the settings in the query string; those are still read and migrated
+// into the fragment on the next change.
+function getHashParams() {
+    return new URLSearchParams(window.location.hash.slice(1));
 }
 
-// Function to set URL parameter
+function getUrlParameter(name) {
+    const hashParams = getHashParams();
+    if (hashParams.has(name)) return hashParams.get(name);
+    return new URLSearchParams(window.location.search).get(name);
+}
+
 function setUrlParameter(name, value) {
-    const urlParams = new URLSearchParams(window.location.search);
+    const legacyParams = new URLSearchParams(window.location.search);
+    const urlParams = new URLSearchParams();
+    for (const [key, legacyValue] of legacyParams.entries()) {
+        urlParams.set(key, legacyValue);
+    }
+    for (const [key, hashValue] of getHashParams().entries()) {
+        urlParams.set(key, hashValue);
+    }
     if (value === '' || value === null || value === undefined) {
         urlParams.delete(name);
     } else {
         urlParams.set(name, value);
     }
-    const query = urlParams.toString();
-    window.history.replaceState({}, '', query ? `${window.location.pathname}?${query}` : window.location.pathname);
+    const fragment = urlParams.toString();
+    window.history.replaceState({}, '', fragment ? `${window.location.pathname}#${fragment}` : window.location.pathname);
 }
 
 // Scene folders under assets/images/ are listed in assets/images/config.json.
