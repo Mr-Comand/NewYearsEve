@@ -130,7 +130,8 @@ fireworkImage.onload = () => {
 };
 
 // Function to create a new firework at a random position
-function createFirework(sequenz) {
+function createFirework(sequenz, options) {
+    const overrides = options || {};
     const fireworkContainer = document.getElementById('firework-container');
     const firework = document.createElement('div');
     firework.className = 'firework';
@@ -148,6 +149,9 @@ function createFirework(sequenz) {
             firework.style.left = 0.80 * window.innerWidth + 'px';
             break;
 
+    }
+    if (typeof overrides.laneRatio === 'number') {
+        firework.style.left = overrides.laneRatio * window.innerWidth + 'px';
     }
     var body = document.createElement('div');
     body.classList.add("body");
@@ -202,7 +206,9 @@ function createFirework(sequenz) {
 
     const randomColor = generateRandomIntenseColor();
     var type;
-    if (sequenz == 0) {
+    if (Number.isInteger(overrides.type)) {
+        type = overrides.type;
+    } else if (sequenz == 0) {
         type = getRandomInt(1, 15);
     } else {
         type = -1 * sequenz
@@ -228,10 +234,20 @@ function sequenz_call() {
     setTimeout(function () { createFirework(3); }, 1500);
 }
 
-setInterval(function () { createFirework(0); }, 250);
-setInterval(function () { sequenz_call(); }, 20000);
-sequenz_call();
-createFirework();
+function isFireworkDemoRequested() {
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    const searchParams = new URLSearchParams(window.location.search);
+    const value = hashParams.get('demo') ?? searchParams.get('demo');
+    console.log("Demo requested:", value);
+    return value === '1' || value === 'true';
+}
+
+if (!isFireworkDemoRequested()) {
+    setInterval(function () { createFirework(0); }, 250);
+    setInterval(function () { sequenz_call(); }, 20000);
+    sequenz_call();
+    createFirework();
+}
 
 function generateflainr(type, firework, size, height, randomColor, scale, flash) {
     switch (type) {
