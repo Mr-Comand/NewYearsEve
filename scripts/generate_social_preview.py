@@ -25,6 +25,21 @@ CAPTURE_SETTLE_MS = 2000
 WEBP_QUALITY = 78
 MAX_IMAGE_BYTES = 1_000_000
 
+PREVIEW_VARIANTS = {
+    "index": {
+        "base_name": "social-preview",
+        "eyebrow": "New Year's Eve · Countdown & Fireworks",
+        "headline": "Send a personalized New Year's Eve card to your friends!",
+        "cta": "Create your Message Card →",
+    },
+    "share": {
+        "base_name": "social-preview-share",
+        "eyebrow": "New Year's Eve · A card for you",
+        "headline": "You have received a personalized New Year's Eve card!",
+        "cta": "View your card →",
+    },
+}
+
 PREVIEW_STYLE = """
     body { overflow: hidden !important; }
     #countdown, #thanks-text, .icon-bar, #edit-handles, #context-menu,
@@ -79,7 +94,10 @@ class QuietRequestHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         url = urlparse(self.path)
         if url.path == "/__social_preview_capture__":
-            demo_time = parse_qs(url.query).get("demoTime", [str(DEMO_START_MS)])[0]
+            query = parse_qs(url.query)
+            demo_time = query.get("demoTime", [str(DEMO_START_MS)])[0]
+            variant_name = query.get("variant", ["index"])[0]
+            variant = PREVIEW_VARIANTS.get(variant_name, PREVIEW_VARIANTS["index"])
             body = f"""<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><style>
@@ -100,12 +118,12 @@ frame.addEventListener('load', () => {{
     overlay.id = 'social-preview-overlay';
     const eyebrow = doc.createElement('p');
     eyebrow.className = 'eyebrow';
-    eyebrow.textContent = "New Year's Eve · Countdown & Fireworks";
+    eyebrow.textContent = {json.dumps(variant["eyebrow"])};
     const headline = doc.createElement('h1');
-    headline.textContent = 'View the personalized message and send one to your friends!';
+    headline.textContent = {json.dumps(variant["headline"])};
     const cta = document.createElement('span');
     cta.className = 'cta';
-    cta.textContent = 'Create your Message Card →';
+    cta.textContent = {json.dumps(variant["cta"])};
     overlay.append(eyebrow, headline, cta);
     doc.body.appendChild(overlay);
 }}, {{ once: true }});
@@ -124,7 +142,7 @@ frame.addEventListener('load', () => {{
         pass
 
 
-def capture_frames(chromium_path, frame_count, frame_delay_ms, frame_dir):
+def capture_frames(chromium_path, frame_count, frame_delay_ms, frame_dir, variant_name="index"):
     handler = lambda *args, **kwargs: QuietRequestHandler(
         *args,
         directory=str(ROOT),
@@ -139,7 +157,7 @@ def capture_frames(chromium_path, frame_count, frame_delay_ms, frame_dir):
         for index in range(frame_count):
             frame_path = frame_dir / f"frame-{index:02d}.png"
             demo_time = DEMO_START_MS + index * frame_delay_ms
-            url = f"{base_url}?demoTime={demo_time}"
+            url = f"{base_url}?demoTime={demo_time}&variant={variant_name}"
             command = [
                 chromium_path,
                 "--headless",
@@ -187,7 +205,7 @@ def pick_static_frame(frames):
     return max(frames, key=count_firework_pixels)
 
 
-def write_images(frame_dir, frame_count, webp_quality, frame_delay_ms):
+def write_images(frame_dir, frame_count, webp_quality, frame_delay_ms, base_name="social-preview"):
     frames = [
         Image.open(frame_dir / f"frame-{index:02d}.png").convert("RGB")
         for index in range(frame_count)
@@ -196,8 +214,8 @@ def write_images(frame_dir, frame_count, webp_quality, frame_delay_ms):
         raise RuntimeError("Browser captured an unexpected preview image size.")
 
     ASSETS.mkdir(parents=True, exist_ok=True)
-    png_path = ASSETS / "social-preview.png"
-    webp_path = ASSETS / "social-preview.webp"
+    png_path = ASSETS / f"{base_name}.png"
+    webp_path = ASSETS / f"{base_name}.webp"
     static_frame = pick_static_frame(frames)
     static_frame.save(png_path, format="PNG", optimize=True)
     if png_path.stat().st_size > MAX_IMAGE_BYTES:
@@ -253,20 +271,23 @@ def main():
     if not Path(chromium_path).is_file():
         parser.error(f"Chromium executable not found: {chromium_path}")
 
-    with tempfile.TemporaryDirectory(prefix="social-preview-", dir=ROOT) as temp_dir:
-        frame_dir = Path(temp_dir)
-        capture_frames(
-            chromium_path,
-            args.frames,
-            args.frame_delay,
-            frame_dir,
-        )
-        write_images(
-            frame_dir,
-            args.frames,
-            args.webp_quality,
-            args.frame_delay,
-        )
+    for variant_name, variant in PREVIEW_VARIANTS.items():
+        with tempfile.TemporaryDirectory(prefix="social-preview-", dir=ROOT) as temp_dir:
+            frame_dir = Path(temp_dir)
+            capture_frames(
+                chromium_path,
+                args.frames,
+                args.frame_delay,
+                frame_dir,
+                variant_name,
+            )
+            write_images(
+                frame_dir,
+                args.frames,
+                args.webp_quality,
+                args.frame_delay,
+                variant["base_name"],
+            )
 
 
 if __name__ == "__main__":
