@@ -36,7 +36,7 @@ const SHARE_FLAG_DEFLATE = 1;
 
 // Unreserved + sub-delims + gen-delims allowed in a fragment, minus "%", "#", "&", "="
 // (percent-encoding, fragment start, and key=value separators used on the main page).
-const SHARE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$'()*+,;:@/?";
+const SHARE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$'*+,;:@/?";
 const SHARE_ALPHABET_BASE = BigInt(SHARE_ALPHABET.length);
 const SHARE_ALPHABET_MAP = new Map([...SHARE_ALPHABET].map((char, index) => [char, BigInt(index)]));
 const SHARE_CUSTOM_PREFIX = '~';
