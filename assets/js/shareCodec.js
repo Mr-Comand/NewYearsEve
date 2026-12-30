@@ -2,8 +2,9 @@
 //
 // Format v3 payload bytes: [0x03, flags, ...body]
 //   flags bit 0: body is raw DEFLATE of UTF-8 "alias=value&..." text (otherwise the body is plain text).
-// The payload is written with a custom base-79 alphabet of URL-fragment-safe characters
+// The payload is written with a custom base-77 alphabet of URL-fragment-safe characters
 // (every character below survives a URL fragment without percent-encoding), prefixed with "~".
+// Links written with the earlier base-79 alphabet (which also used "(" and ")") are still decoded.
 // Format v2 (base64url) and legacy (base64url of zlib DEFLATE of JSON) links are still decoded.
 // Encoding is stateless: the same settings always produce the same string.
 
@@ -36,9 +37,15 @@ const SHARE_FLAG_DEFLATE = 1;
 
 // Unreserved + sub-delims + gen-delims allowed in a fragment, minus "%", "#", "&", "="
 // (percent-encoding, fragment start, and key=value separators used on the main page).
+// Parentheses are also excluded because some clients truncate links at them.
 const SHARE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$'*+,;:@/?";
-const SHARE_ALPHABET_BASE = BigInt(SHARE_ALPHABET.length);
-const SHARE_ALPHABET_MAP = new Map([...SHARE_ALPHABET].map((char, index) => [char, BigInt(index)]));
+// The original 79-character alphabet, kept so links shared before "()" was removed still decode.
+const SHARE_ALPHABET_LEGACY = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$'()*+,;:@/?";
+const SHARE_ALPHABETS = [SHARE_ALPHABET, SHARE_ALPHABET_LEGACY].map((characters) => ({
+    characters,
+    base: BigInt(characters.length),
+    map: new Map([...characters].map((char, index) => [char, BigInt(index)]))
+}));
 const SHARE_CUSTOM_PREFIX = '~';
 
 function normalizeShareNumber(value) {
@@ -60,7 +67,7 @@ function unescapeShareValue(value) {
     return value.replace(/%3D/gi, '=').replace(/%26/g, '&').replace(/%25/g, '%');
 }
 
-function bytesToCustomBase(bytes) {
+function bytesToCustomBase(bytes, alphabet = SHARE_ALPHABETS[0]) {
     if (bytes.length === 0) return '';
     let zeroCount = 0;
     while (zeroCount < bytes.length && bytes[zeroCount] === 0) zeroCount++;
@@ -70,23 +77,23 @@ function bytesToCustomBase(bytes) {
     }
     const digits = [];
     while (value > 0n) {
-        digits.push(SHARE_ALPHABET[Number(value % SHARE_ALPHABET_BASE)]);
-        value /= SHARE_ALPHABET_BASE;
+        digits.push(alphabet.characters[Number(value % alphabet.base)]);
+        value /= alphabet.base;
     }
-    let result = SHARE_ALPHABET[0].repeat(zeroCount);
+    let result = alphabet.characters[0].repeat(zeroCount);
     for (let i = digits.length - 1; i >= 0; i--) result += digits[i];
     return result;
 }
 
-function customBaseToBytes(value) {
+function customBaseToBytes(value, alphabet = SHARE_ALPHABETS[0]) {
     if (!value) return new Uint8Array(0);
     let zeroCount = 0;
-    while (zeroCount < value.length && value[zeroCount] === SHARE_ALPHABET[0]) zeroCount++;
+    while (zeroCount < value.length && value[zeroCount] === alphabet.characters[0]) zeroCount++;
     let number = 0n;
     for (let i = zeroCount; i < value.length; i++) {
-        const digit = SHARE_ALPHABET_MAP.get(value[i]);
+        const digit = alphabet.map.get(value[i]);
         if (digit === undefined) throw new Error('Invalid share link character');
-        number = number * SHARE_ALPHABET_BASE + digit;
+        number = number * alphabet.base + digit;
     }
     const bytes = [];
     while (number > 0n) {
@@ -97,6 +104,29 @@ function customBaseToBytes(value) {
     const result = new Uint8Array(zeroCount + bytes.length);
     result.set(bytes, zeroCount);
     return result;
+}
+
+function isSharePayloadHeader(bytes) {
+    if (bytes.length < 2) return false;
+    if (bytes[0] !== SHARE_FORMAT_VERSION && bytes[0] !== SHARE_FORMAT_V2) return false;
+    return (bytes[1] & ~SHARE_FLAG_DEFLATE) === 0;
+}
+
+// Current links use SHARE_ALPHABET; links shared before "()" was removed use the legacy one.
+// The header check picks the alphabet whose decoding produced a valid payload header.
+function customBaseToShareBytes(value) {
+    let firstError = null;
+    for (const alphabet of SHARE_ALPHABETS) {
+        let bytes;
+        try {
+            bytes = customBaseToBytes(value, alphabet);
+        } catch (error) {
+            if (!firstError) firstError = error;
+            continue;
+        }
+        if (isSharePayloadHeader(bytes)) return bytes;
+    }
+    throw firstError || new Error('Invalid compressed share payload');
 }
 
 function bytesToBase64Url(bytes) {
@@ -207,7 +237,7 @@ function decodeShareBody(bytes) {
 function decodeSharePayload(encoded) {
     const value = encoded.trim();
     if (value.startsWith(SHARE_CUSTOM_PREFIX)) {
-        return decodeShareBody(customBaseToBytes(value.slice(SHARE_CUSTOM_PREFIX.length)));
+        return decodeShareBody(customBaseToShareBytes(value.slice(SHARE_CUSTOM_PREFIX.length)));
     }
     return decodeShareBody(base64UrlToBytes(value));
 }
