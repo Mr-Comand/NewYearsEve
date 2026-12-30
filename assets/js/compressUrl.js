@@ -25,10 +25,7 @@ function buildShortUrl(compressed, config) {
     return `${base ? `${base}/s/` : '/s/'}#${compressed}`;
 }
 
-function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text);
-    }
+function legacyCopyText(text) {
     return new Promise((resolve, reject) => {
         const textarea = document.createElement('textarea');
         textarea.value = text;
@@ -37,10 +34,18 @@ function copyText(text) {
         textarea.style.opacity = '0';
         document.body.appendChild(textarea);
         textarea.select();
+        textarea.setSelectionRange(0, text.length);
         const copied = document.execCommand('copy');
         textarea.remove();
         copied ? resolve() : reject(new Error('Copy command failed'));
     });
+}
+
+function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopyText(text));
+    }
+    return legacyCopyText(text);
 }
 
 function showShareMessage(message) {
@@ -60,27 +65,54 @@ function showShareMessage(message) {
     }, 2000);
 }
 
+function copyShareUrl(url) {
+    copyText(url).then(() => {
+        showShareMessage('URL copied to clipboard');
+    }).catch((error) => console.error('Error copying URL to clipboard:', error));
+}
+
+function shareUrl(compressed, config) {
+    const url = compressed ? buildShortUrl(compressed, config) : window.location.href;
+    if (navigator.share) {
+        // navigator.share must be called synchronously from the click handler:
+        // mobile browsers drop the transient user activation across an await
+        // and reject the request with NotAllowedError.
+        const sharePromise = navigator.share({
+            title: 'New Year\'s Eve',
+            text: 'Check out this New Year\'s Eve countdown!',
+            url
+        });
+        if (sharePromise && typeof sharePromise.catch === 'function') {
+            sharePromise.catch((error) => {
+                if (error && error.name === 'AbortError') return;
+                console.error('Error sharing:', error);
+                copyShareUrl(url);
+            });
+        }
+        return;
+    }
+    copyShareUrl(url);
+}
+
+// The config is fetched eagerly so the click handler can build the share URL
+// without awaiting anything before navigator.share.
+let cachedShareConfig = null;
+loadSiteConfig().then((config) => {
+    cachedShareConfig = config;
+}).catch(() => {});
+
 // Event listener for the share icon
 const shareIcon = document.getElementById('share-icon');
 if (shareIcon) {
-    shareIcon.addEventListener('click', async () => {
+    shareIcon.addEventListener('click', () => {
         const compressed = compressUrl();
-        const config = await loadSiteConfig().catch(() => ({}));
-        const shareUrl = compressed ? buildShortUrl(compressed, config) : window.location.href;
-
-        if (navigator.share) {
-            navigator.share({
-                title: 'New Year\'s Eve',
-                text: 'Check out this New Year\'s Eve countdown!',
-                url: shareUrl
-            }).catch((error) => {
-                if (error && error.name === 'AbortError') return;
-                console.error('Error sharing:', error);
-            });
+        if (cachedShareConfig) {
+            shareUrl(compressed, cachedShareConfig);
             return;
         }
-        copyText(shareUrl).then(() => {
-            showShareMessage('URL copied to clipboard');
-        }).catch((error) => console.error('Error copying URL to clipboard:', error));
+        // Very early click while the config is still loading: wait for it, then share/copy.
+        loadSiteConfig().then((config) => shareUrl(compressed, config)).catch(() => {
+            shareUrl(compressed, {});
+        });
     });
 }
